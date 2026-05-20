@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Control-Lab EPActg - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#85f8c4",
+                        "surface-container-lowest": "#0a0f0c",
+                        "border-slate-700": "#334155",
+                        "status-warning": "#d97706",
+                        "bg-light": "#f1f5f9",
+                        "on-surface-variant": "#bccac0",
+                        "status-success": "#059669",
+                        "surface-container-low": "#171d19",
+                        "on-error": "#690005",
+                        "text-emerald-400": "#34d399",
+                        "surface-container-highest": "#303632",
+                        "on-primary-container": "#00311f",
+                        "outline-variant": "#3d4a42",
+                        "on-surface": "#dee4de",
+                        "surface-dim": "#0f1511",
+                        "primary": "#68dba9",
+                        "on-tertiary-fixed-variant": "#7f2928",
+                        "primary-fixed-dim": "#68dba9",
+                        "surface-variant": "#303632",
+                        "on-tertiary-fixed": "#410004",
+                        "surface-container": "#1b211d",
+                        "on-secondary": "#002a78",
+                        "on-primary-fixed-variant": "#005137",
+                        "surface-slate-800": "#1e293b",
+                        "tertiary": "#ffb3ae",
+                        "outline": "#87948b",
+                        "status-info": "#2563eb",
+                        "primary-container": "#25a475",
+                        "on-background": "#dee4de",
+                        "on-secondary-fixed": "#00174b",
+                        "text-blue-400": "#60a5fa",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb3ae",
+                        "error": "#ffb4ab",
+                        "inverse-primary": "#006c4a",
+                        "surface-bright": "#343b37",
+                        "secondary-container": "#0053db",
+                        "on-tertiary": "#601214",
+                        "on-secondary-container": "#cdd7ff",
+                        "surface-tint": "#68dba9",
+                        "background": "#0f1511",
+                        "on-tertiary-container": "#570b0e",
+                        "surface-container-high": "#252b28",
+                        "surface": "#0f1511",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#ffdad7",
+                        "inverse-on-surface": "#2c322e",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "status-error": "#dc2626",
+                        "inverse-surface": "#dee4de",
+                        "secondary": "#b4c5ff",
+                        "tertiary-container": "#dd706b",
+                        "bg-dark": "#0f172a",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-primary-fixed": "#002114",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-primary": "#003825"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit-xl": "2rem",
+                        "gutter": "1.5rem",
+                        "unit-xs": "0.25rem",
+                        "margin-tablet": "2rem",
+                        "unit-md": "1rem",
+                        "margin-desktop": "3rem",
+                        "unit-lg": "1.5rem",
+                        "unit-sm": "0.5rem",
+                        "margin-mobile": "1rem",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary-fixed docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center px-gutter w-full h-16 bg-surface-container-low dark:bg-surface-container-low">
+<div class="flex items-center gap-unit-md">
+<button class="cursor-pointer active:scale-95 duration-200 hover:bg-surface-container-high transition-colors p-unit-xs rounded-xl">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Control-Lab EPActg</h1>
+</div>
+<div class="flex items-center gap-unit-md cursor-pointer active:scale-95 duration-200">
+<div class="text-right hidden sm:block">
+<p class="font-label-md text-label-md text-on-surface">Lab Manager</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Admin Lab</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold overflow-hidden">
+<img alt="User Profile Technician" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a lab technician in a clean, modern environmental laboratory. The lighting is bright and scientific with soft teal and emerald accents. The person wears a crisp white lab coat and safety glasses, conveying expertise and precision in an ISO 17025 certified setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH9Wh5UxfKjo6tmAut4rBQ1ltaQyFOwClBGBtiqEYqdDg_L_GNEVw6zIFaWpvJt1YrVz43cSdXu1hZFopMlCdoMmo9ntlc4E4MbZWdfuhGaiPK4hyq0qB3i7TQzNyP2OZJjcqE1BDf9exfQaFRoFAjGiddNTGJJbHQ1d5M4VKCe1CFy83Ow5OnDr17uKDOEcbMqlXJzqi-xDsVswf6kUhBWxG72ZTfgcFKrtVRK1VjKUUvkklDXrQfC9jDup2bwZj32XDmGYRKeSdO"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex">
+<!-- NavigationDrawer (Mobile Sidebar Overlay/Rail) -->
+<!-- Note: Visible for structural demonstration, usually toggled on mobile -->
+<aside class="hidden lg:flex flex-col h-screen py-unit-lg border-r border-outline-variant bg-surface-container dark:bg-surface-container w-64 fixed left-0 top-16 z-40 transition-transform duration-300 ease-in-out">
+<div class="px-unit-lg mb-unit-xl">
+<h2 class="font-headline-sm text-headline-sm text-primary">Lab Management</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">ISO 17025 Certified</p>
+</div>
+<nav class="flex flex-col gap-unit-xs flex-grow">
+<a class="flex items-center gap-unit-md bg-primary-container text-on-primary-container rounded-xl px-unit-md py-unit-sm mx-unit-sm transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-unit-md text-on-surface-variant px-unit-md py-unit-sm mx-unit-sm hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+<span class="font-label-md text-label-md">Muestras</span>
+</a>
+<a class="flex items-center gap-unit-md text-on-surface-variant px-unit-md py-unit-sm mx-unit-sm hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span class="font-label-md text-label-md">Ensayos</span>
+</a>
+<a class="flex items-center gap-unit-md text-on-surface-variant px-unit-md py-unit-sm mx-unit-sm hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span class="font-label-md text-label-md">Calibración</span>
+</a>
+<a class="flex items-center gap-unit-md text-on-surface-variant px-unit-md py-unit-sm mx-unit-sm hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-label-md text-label-md">Reportes</span>
+</a>
+<a class="flex items-center gap-unit-md text-on-surface-variant px-unit-md py-unit-sm mx-unit-sm hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventario</span>
+</a>
+<a class="flex items-center gap-unit-md text-on-surface-variant px-unit-md py-unit-sm mx-unit-sm hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Configuración</span>
+</a>
+</nav>
+<div class="px-unit-lg pt-unit-md border-t border-outline-variant">
+<span class="font-label-md text-label-md text-on-surface-variant">v2.4.0</span>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-grow w-full lg:ml-64 p-unit-md sm:p-unit-lg flex flex-col gap-unit-lg">
+<!-- KPI Cards Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-unit-md">
+<!-- KPI 1 -->
+<div class="bg-surface-container-low p-unit-md rounded-xl shadow-md border border-outline-variant flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="p-unit-sm bg-primary-container/20 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="package_2">package_2</span>
+</div>
+<div class="text-right">
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Muestras en Custodia</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">1,284</h3>
+</div>
+</div>
+<div class="mt-unit-md flex items-end gap-unit-sm">
+<div class="flex-grow h-8 flex items-end gap-[2px]">
+<div class="w-full bg-primary h-1/4 rounded-t-sm"></div>
+<div class="w-full bg-primary h-2/4 rounded-t-sm"></div>
+<div class="w-full bg-primary h-3/4 rounded-t-sm"></div>
+<div class="w-full bg-primary h-2/3 rounded-t-sm"></div>
+<div class="w-full bg-primary h-full rounded-t-sm"></div>
+</div>
+<span class="text-primary font-bold text-label-md">+12%</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-low p-unit-md rounded-xl shadow-md border border-outline-variant flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="p-unit-sm bg-status-info/20 rounded-lg">
+<span class="material-symbols-outlined text-status-info" data-icon="precision_manufacturing">precision_manufacturing</span>
+</div>
+<div class="text-right">
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Equipos por Calibrar</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">08</h3>
+</div>
+</div>
+<div class="mt-unit-md flex items-end gap-unit-sm">
+<div class="flex-grow h-8 flex items-end gap-[2px]">
+<div class="w-full bg-status-info h-3/4 rounded-t-sm"></div>
+<div class="w-full bg-status-info h-1/2 rounded-t-sm"></div>
+<div class="w-full bg-status-info h-1/4 rounded-t-sm"></div>
+<div class="w-full bg-status-info h-1/3 rounded-t-sm"></div>
+<div class="w-full bg-status-info h-1/5 rounded-t-sm"></div>
+</div>
+<span class="text-status-error font-bold text-label-md">-4%</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-low p-unit-md rounded-xl shadow-md border border-outline-variant flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="p-unit-sm bg-tertiary-container/20 rounded-lg">
+<span class="material-symbols-outlined text-tertiary" data-icon="biotech">biotech</span>
+</div>
+<div class="text-right">
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Ensayos en Proceso</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">432</h3>
+</div>
+</div>
+<div class="mt-unit-md flex items-end gap-unit-sm">
+<div class="flex-grow h-8 flex items-end gap-[2px]">
+<div class="w-full bg-tertiary h-1/2 rounded-t-sm"></div>
+<div class="w-full bg-tertiary h-2/3 rounded-t-sm"></div>
+<div class="w-full bg-tertiary h-1/2 rounded-t-sm"></div>
+<div class="w-full bg-tertiary h-3/4 rounded-t-sm"></div>
+<div class="w-full bg-tertiary h-5/6 rounded-t-sm"></div>
+</div>
+<span class="text-primary font-bold text-label-md">+8%</span>
+</div>
+</div>
+</section>
+<!-- Map & Analytics Section -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-unit-lg">
+<!-- Map Widget -->
+<div class="lg:col-span-2 bg-surface-container-low rounded-xl border border-outline-variant overflow-hidden flex flex-col min-h-[400px]">
+<div class="p-unit-md flex justify-between items-center border-b border-outline-variant">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Monitoreos Ambientales</h3>
+<div class="flex gap-unit-sm">
+<span class="flex items-center gap-1 text-label-md font-label-md text-status-success"><span class="w-2 h-2 rounded-full bg-status-success"></span> Cumplimiento</span>
+<span class="flex items-center gap-1 text-label-md font-label-md text-status-warning"><span class="w-2 h-2 rounded-full bg-status-warning"></span> Advertencia</span>
+</div>
+</div>
+<div class="relative flex-grow bg-surface-container-highest">
+<img alt="Georeferenced Map" class="w-full h-full object-cover opacity-60" data-alt="A high-tech digital satellite map interface showing an urban landscape at night with glowing emerald green, amber, and crimson red data pins overlaid. The map is stylized with deep slate blue tones and neon accents, emphasizing environmental data collection points across a metropolitan region. The visual style is professional, data-centric, and sophisticated." data-location="Santiago, Chile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMxnKUXnCZL3dOt7I5s6YfWiy5_sAgEFFMaEcuiBeP5ZF965woPH2ObUr2AIxroyxGgLMjuzpjv1B0xJ4lydKuvd3bj17O5lY9JJocAsPumg1EbkA6zyakeNEdYGzh-mcrqvdndYtNPYUkGI4FPUoSXHVO_5kz2fCP80g-Gn4L-OEFmslhs50jmFyQq5LxGor0GXZhuc7Fr0ExVJZgqiLKbBuDkWCIsnDtcTfOH0AJxTPPLdQMJHjQZUDBNx-BxTCxMKuXjSrFnmDH"/>
+<!-- Pins Mockup -->
+<div class="absolute top-1/4 left-1/3 w-4 h-4 bg-status-success rounded-full ring-4 ring-status-success/30 shadow-lg"></div>
+<div class="absolute top-1/2 left-2/3 w-4 h-4 bg-status-error rounded-full ring-4 ring-status-error/30 shadow-lg animate-pulse"></div>
+<div class="absolute bottom-1/3 left-1/2 w-4 h-4 bg-status-warning rounded-full ring-4 ring-status-warning/30 shadow-lg"></div>
+</div>
+</div>
+<!-- ISO Compliance Widget -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant p-unit-lg flex flex-col items-center justify-center text-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-unit-lg">Cumplimiento ISO 17025</h3>
+<div class="relative w-48 h-48">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-highest" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="553" stroke-dashoffset="55" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg text-display-lg text-on-surface">90%</span>
+<span class="font-label-md text-label-md text-primary uppercase">Conformidad</span>
+</div>
+</div>
+<p class="mt-unit-lg font-body-sm text-body-sm text-on-surface-variant">Próxima auditoría externa en <span class="text-primary font-bold">14 días</span>.</p>
+</div>
+</section>
+<!-- Latest Results Table -->
+<section class="bg-surface-container-low rounded-xl border border-outline-variant overflow-hidden">
+<div class="p-unit-md border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Últimos Resultados de Laboratorio</h3>
+<button class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-unit-md py-unit-xs rounded-full transition-colors">Ver todos</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-highest">
+<tr>
+<th class="px-unit-md py-unit-sm font-label-md text-label-md text-on-surface-variant uppercase">Muestra ID</th>
+<th class="px-unit-md py-unit-sm font-label-md text-label-md text-on-surface-variant uppercase">Parámetro</th>
+<th class="px-unit-md py-unit-sm font-label-md text-label-md text-on-surface-variant uppercase">Cliente</th>
+<th class="px-unit-md py-unit-sm font-label-md text-label-md text-on-surface-variant uppercase">Resultado</th>
+<th class="px-unit-md py-unit-sm font-label-md text-label-md text-on-surface-variant uppercase">Estado</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-unit-md py-unit-md font-data-mono text-data-mono">EPA-2023-001</td>
+<td class="px-unit-md py-unit-md font-body-md text-body-md">Turbiedad H2O</td>
+<td class="px-unit-md py-unit-md font-body-md text-body-md">AgroIndustrial S.A.</td>
+<td class="px-unit-md py-unit-md font-data-mono text-data-mono">0.45 NTU</td>
+<td class="px-unit-md py-unit-md">
+<span class="inline-flex items-center px-unit-sm py-1 rounded-full bg-status-success/20 text-status-success text-xs font-bold uppercase">Aprobado</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-unit-md py-unit-md font-data-mono text-data-mono">EPA-2023-002</td>
+<td class="px-unit-md py-unit-md font-body-md text-body-md">Diferencia pH</td>
+<td class="px-unit-md py-unit-md font-body-md text-body-md">Minera Northern</td>
+<td class="px-unit-md py-unit-md font-data-mono text-data-mono">--</td>
+<td class="px-unit-md py-unit-md">
+<span class="inline-flex items-center px-unit-sm py-1 rounded-full bg-status-warning/20 text-status-warning text-xs font-bold uppercase">Pendiente</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-unit-md py-unit-md font-data-mono text-data-mono">EPA-2023-003</td>
+<td class="px-unit-md py-unit-md font-body-md text-body-md">Conductividad</td>
+<td class="px-unit-md py-unit-md font-body-md text-body-md">EcoWater Corp.</td>
+<td class="px-unit-md py-unit-md font-data-mono text-data-mono">1520 µS/cm</td>
+<td class="px-unit-md py-unit-md">
+<span class="inline-flex items-center px-unit-sm py-1 rounded-full bg-status-error/20 text-status-error text-xs font-bold uppercase">Rechazado</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<!-- Mobile FAB (For primary action: Register Sample) -->
+<button class="fixed bottom-unit-lg right-unit-lg lg:hidden w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined" data-icon="add" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

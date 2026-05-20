@@ -1,0 +1,265 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"primary-fixed": "#77ff61", "error-container": "#ffdad6", "tertiary-container": "#d5a6e0", tertiary: "#775083", "on-secondary-container": "#136d70", "on-primary": "#ffffff", "primary-container": "#09d308", "surface-dim": "#dadada", "on-secondary-fixed-variant": "#004f52", "on-secondary-fixed": "#002021", "on-error-container": "#93000a", "inverse-on-surface": "#f1f1f1", surface: "#f9f9f9", "on-surface-variant": "#3c4b37", "on-primary-fixed": "#002200", "tertiary-fixed": "#fad7ff", "secondary-fixed": "#a3f0f3", "on-error": "#ffffff", "surface-container-high": "#e8e8e8", "primary-fixed-dim": "#31e526", "secondary-container": "#a0edf0", "on-secondary": "#ffffff", outline: "#6c7b65", "tertiary-fixed-dim": "#e6b6f1", "inverse-surface": "#2f3131", "on-primary-container": "#005400", "surface-variant": "#e2e2e2", secondary: "#09696c", "surface-container": "#eeeeee", "on-tertiary-fixed-variant": "#5e386a", "outline-variant": "#bbcbb2", "on-tertiary": "#ffffff", "on-tertiary-fixed": "#2e0a3b", "on-primary-fixed-variant": "#005300", "on-tertiary-container": "#5f396a", "surface-container-low": "#f3f3f3", "on-background": "#1a1c1c", background: "#f9f9f9", "surface-tint": "#006e00", "secondary-fixed-dim": "#87d3d6", "surface-container-lowest": "#ffffff", "on-surface": "#1a1c1c", error: "#ba1a1a", "inverse-primary": "#31e526", primary: "#006e00", "surface-bright": "#f9f9f9", "surface-container-highest": "#e2e2e2"}, borderRadius: {DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px"}, fontFamily: {headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"], "label-sm": ["Inter"], "headline-md": ["Inter"], "body-md": ["Inter"], "data-mono": ["Inter"], "display-lg": ["Inter"], "headline-lg": ["Inter"], "body-lg": ["Inter"]}, fontSize: {"label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600"}], "headline-md": ["20px", {lineHeight: "28px", fontWeight: "600"}], "body-md": ["14px", {lineHeight: "20px", fontWeight: "400"}], "data-mono": ["14px", {lineHeight: "20px", fontWeight: "500"}], "display-lg": ["36px", {lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700"}], "headline-lg": ["28px", {lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-lg": ["16px", {lineHeight: "24px", fontWeight: "400"}]}, spacing: {xl: "32px", xs: "4px", gutter: "20px", base: "4px", lg: "24px", sm: "8px", md: "16px", margin: "24px"}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-background flex h-screen overflow-hidden">
+<!-- NavigationDrawer Shell -->
+<aside class="flex flex-col h-full py-6 px-3 bg-surface-container-low dark:bg-surface-dim h-screen w-64 flex-shrink-0 border-r border-outline-variant dark:border-outline">
+<div class="mb-8 px-4">
+<h1 class="text-headline-md font-headline font-bold text-primary dark:text-primary-fixed-dim">Control-Lab LIMS</h1>
+</div>
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface hover:bg-surface-container-high transition-colors font-body text-body-md font-semibold tracking-tight" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="">Muestras</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary-container bg-secondary-container dark:bg-secondary rounded-lg font-bold font-body text-body-md tracking-tight active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">science</span>
+<span class="">Ensayos</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface hover:bg-surface-container-high transition-colors font-body text-body-md font-semibold tracking-tight" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto px-4 py-4 glass-card rounded-xl border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">
+                    DR
+                </div>
+<div class="overflow-hidden">
+<p class="text-body-md font-bold truncate">Dr. Rodríguez</p>
+<p class="text-label-sm text-on-surface-variant">Analista Senior</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- TopAppBar Shell -->
+<header class="flex items-center justify-between px-8 py-4 w-full z-40 bg-surface-container-lowest dark:bg-surface-container sticky top-0 border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">search</span>
+<h2 class="font-headline text-headline-md font-semibold text-on-surface">[LabCONTROL]</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg border border-outline-variant text-on-surface-variant hover:text-secondary transition-colors cursor-pointer focus:ring-2 ring-secondary ring-offset-2">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+<span class="font-medium">Filtros Avanzados</span>
+</button>
+</div>
+</header>
+<!-- Filters Strip -->
+<section class="px-8 py-4 bg-surface-container-low/50 grid grid-cols-1 md:grid-cols-4 gap-4 border-b border-outline-variant/30">
+<div>
+<label class="block text-[12px] font-semibold text-outline mb-1">Código de Muestra</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-body-md focus:ring-2 focus:ring-secondary focus:outline-none" placeholder="LAB-2026-..." type="text">
+</div>
+<div>
+<label class="block text-[12px] font-semibold text-outline mb-1">Ensayo</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-body-md focus:ring-2 focus:ring-secondary focus:outline-none">
+<option>Todos los ensayos</option>
+<option>Fisicoquímicos</option>
+<option>Microbiológicos</option>
+</select>
+</div>
+<div>
+<label class="block text-[12px] font-semibold text-outline mb-1">Analista</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 text-body-md cursor-not-allowed" readonly="" type="text" value="Dr. Rodríguez">
+</div>
+<div>
+<label class="block text-[12px] font-semibold text-outline mb-1">Estado</label>
+<div class="flex gap-2">
+<span class="px-3 py-1.5 bg-secondary-container text-on-secondary-container rounded-full text-label-sm font-bold">Pendiente</span>
+<span class="px-3 py-1.5 bg-surface-container-highest text-on-surface-variant rounded-full text-label-sm font-bold">En Proceso</span>
+</div>
+</div>
+</section>
+<!-- Main Data Grid Container -->
+<section class="flex-1 overflow-auto p-8">
+<div class="glass-card border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-high sticky top-0 z-10">
+<tr>
+<th class="px-4 py-3 text-label-sm font-bold text-outline tracking-wider uppercase border-b border-outline-variant">Muestra</th>
+<th class="px-4 py-3 text-label-sm font-bold text-outline tracking-wider uppercase border-b border-outline-variant">Parámetro</th>
+<th class="px-4 py-3 text-label-sm font-bold text-outline tracking-wider uppercase border-b border-outline-variant w-40">Valor</th>
+<th class="px-4 py-3 text-label-sm font-bold text-outline tracking-wider uppercase border-b border-outline-variant">Unidades</th>
+<th class="px-4 py-3 text-label-sm font-bold text-outline tracking-wider uppercase border-b border-outline-variant">Límite / Rango</th>
+<th class="px-4 py-3 text-label-sm font-bold text-outline tracking-wider uppercase border-b border-outline-variant text-center">Estado</th>
+<th class="px-4 py-3 text-label-sm font-bold text-outline tracking-wider uppercase border-b border-outline-variant text-right">Evidencia</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Row 1 -->
+<tr class="hover:bg-secondary-container/5 transition-colors group">
+<td class="px-4 py-4 font-body text-body-md font-semibold text-on-surface">LAB-2026-001</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant">Turbiedad</td>
+<td class="px-4 py-4">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 font-mono text-body-md focus:ring-2 focus:ring-primary focus:border-primary" placeholder="0.00" step="0.01" type="number">
+</td>
+<td class="px-4 py-4 font-body text-body-md text-outline">NTU</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant font-medium">&lt; 2.0</td>
+<td class="px-4 py-4 text-center">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 bg-primary/10 text-primary rounded-full">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-label-sm font-bold">Dentro de Rango</span>
+</div>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="p-2 text-on-surface-variant hover:text-secondary hover:bg-secondary-container/20 rounded-lg transition-all">
+<span class="material-symbols-outlined">add_a_photo</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-secondary-container/5 transition-colors group">
+<td class="px-4 py-4 font-body text-body-md font-semibold text-on-surface">LAB-2026-002</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant">pH Potenciométrico</td>
+<td class="px-4 py-4">
+<input class="w-full bg-surface-container-lowest border border-tertiary rounded-lg px-3 py-2 font-mono text-body-md focus:ring-2 focus:ring-tertiary focus:border-tertiary" placeholder="0.0" step="0.1" type="number" value="8.4">
+</td>
+<td class="px-4 py-4 font-body text-body-md text-outline">pH Units</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant font-medium">6.5 - 8.5</td>
+<td class="px-4 py-4 text-center">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 bg-tertiary-container/20 text-tertiary rounded-full">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="text-label-sm font-bold">Alerta</span>
+</div>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="p-2 text-secondary hover:bg-secondary-container/20 rounded-lg transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">attach_file</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-secondary-container/5 transition-colors group">
+<td class="px-4 py-4 font-body text-body-md font-semibold text-on-surface">LAB-2026-003</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant">Conductividad</td>
+<td class="px-4 py-4">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 font-mono text-body-md focus:ring-2 focus:ring-primary focus:border-primary" placeholder="0" step="1" type="number">
+</td>
+<td class="px-4 py-4 font-body text-body-md text-outline">µS/cm</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant font-medium">&lt; 1000</td>
+<td class="px-4 py-4 text-center">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 bg-surface-container-highest text-on-surface-variant rounded-full">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<span class="text-label-sm font-bold">Sin Dato</span>
+</div>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="p-2 text-on-surface-variant hover:text-secondary hover:bg-secondary-container/20 rounded-lg transition-all">
+<span class="material-symbols-outlined">add_a_photo</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-secondary-container/5 transition-colors group">
+<td class="px-4 py-4 font-body text-body-md font-semibold text-on-surface">LAB-2026-004</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant">Cloro Residual</td>
+<td class="px-4 py-4">
+<input class="w-full bg-surface-container-lowest border border-error rounded-lg px-3 py-2 font-mono text-body-md focus:ring-2 focus:ring-error focus:border-error" placeholder="0.00" step="0.05" type="number" value="0.10">
+</td>
+<td class="px-4 py-4 font-body text-body-md text-outline">mg/L Cl2</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant font-medium">0.3 - 2.0</td>
+<td class="px-4 py-4 text-center">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 bg-error-container text-on-error-container rounded-full">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-label-sm font-bold">Crítico (Fuera)</span>
+</div>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="p-2 text-on-surface-variant hover:text-secondary hover:bg-secondary-container/20 rounded-lg transition-all">
+<span class="material-symbols-outlined">add_a_photo</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Visual Assistance / Context Card -->
+<div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="glass-card p-6 border border-outline-variant/30 rounded-xl flex items-start gap-4">
+<div class="p-3 bg-secondary/10 rounded-lg text-secondary">
+<span class="material-symbols-outlined text-[32px]">info</span>
+</div>
+<div>
+<h4 class="text-body-lg font-bold text-on-surface mb-2">Instrucciones de Captura</h4>
+<p class="text-body-md text-on-surface-variant leading-relaxed">
+                            Asegúrese de que el equipo analítico esté calibrado antes de ingresar los valores. Los resultados que excedan los límites normativos generarán una alerta automática para el jefe de laboratorio. Puede adjuntar archivos PDF de gráficas o fotografías de las muestras procesadas.
+                        </p>
+</div>
+</div>
+<div class="glass-card p-6 border border-outline-variant/30 rounded-xl">
+<h4 class="text-body-lg font-bold text-on-surface mb-4">Progreso de Lote</h4>
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm font-semibold text-outline">Completado: 75%</span>
+<span class="text-label-sm font-semibold text-primary">12 / 16 Ensayos</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 75%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Sticky Footer Actions -->
+<footer class="p-6 bg-surface-container-lowest border-t border-outline-variant flex items-center justify-between shadow-2xl">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-outline">history</span>
+<span class="text-label-sm">Último guardado automático: hace 2 minutos</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2.5 rounded-lg border-2 border-secondary text-secondary font-bold hover:bg-secondary/5 transition-all focus:ring-2 ring-secondary ring-offset-2">
+                    Guardar Borrador
+                </button>
+<button class="px-8 py-2.5 rounded-lg bg-secondary text-on-secondary font-bold flex items-center gap-2 shadow-lg shadow-secondary/20 hover:bg-secondary-container transition-all active:scale-95">
+<span class="material-symbols-outlined">send</span>
+                    Enviar a Revisión/Aprobación
+                </button>
+</div>
+</footer>
+</main>
+
+
+</body></html>

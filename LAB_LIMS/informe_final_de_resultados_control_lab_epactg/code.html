@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html class="" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informe Final de Resultados | Control-Lab EPActg</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-bright": "#f9f9f9", tertiary: "#775083", "surface-dim": "#dadada", "surface-tint": "#006e00", "on-tertiary-fixed": "#2e0a3b", "primary-fixed": "#77ff61", "on-tertiary-container": "#5f396a", "tertiary-container": "#d5a6e0", surface: "#f9f9f9", "on-primary": "#ffffff", "surface-container-lowest": "#ffffff", "surface-container-highest": "#e2e2e2", "inverse-primary": "#31e526", "secondary-fixed": "#a3f0f3", "on-tertiary": "#ffffff", "on-error": "#ffffff", "surface-variant": "#e2e2e2", "secondary-fixed-dim": "#87d3d6", "primary-container": "#09d308", "outline-variant": "#bbcbb2", outline: "#6c7b65", secondary: "#09696c", "surface-container": "#eeeeee", primary: "#006e00", background: "#f9f9f9", "surface-container-high": "#e8e8e8", "on-surface": "#1a1c1c", "on-secondary-fixed-variant": "#004f52", "surface-container-low": "#f3f3f3", "on-secondary-container": "#136d70", "on-primary-fixed-variant": "#005300", error: "#ba1a1a", "secondary-container": "#a0edf0", "on-background": "#1a1c1c", "tertiary-fixed-dim": "#e6b6f1", "inverse-on-surface": "#f1f1f1", "tertiary-fixed": "#fad7ff", "on-primary-fixed": "#002200", "on-primary-container": "#005400", "on-secondary-fixed": "#002021", "on-tertiary-fixed-variant": "#5e386a", "on-surface-variant": "#3c4b37", "on-secondary": "#ffffff", "error-container": "#ffdad6", "on-error-container": "#93000a", "primary-fixed-dim": "#31e526", "inverse-surface": "#2f3131"}, borderRadius: {DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px"}, spacing: {base: "4px", margin: "24px", lg: "24px", gutter: "20px", xs: "4px", md: "16px", xl: "32px", sm: "8px"}, fontFamily: {"display-lg": ["Inter"], "data-mono": ["Inter"], "body-lg": ["Inter"], "headline-lg": ["Inter"], "label-sm": ["Inter"], "body-md": ["Inter"], "headline-md": ["Inter"]}, fontSize: {"display-lg": ["36px", {lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700"}], "data-mono": ["14px", {lineHeight: "20px", fontWeight: "500"}], "body-lg": ["16px", {lineHeight: "24px", fontWeight: "400"}], "headline-lg": ["28px", {lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "600"}], "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600"}], "body-md": ["14px", {lineHeight: "20px", fontWeight: "400"}], "headline-md": ["20px", {lineHeight: "28px", fontWeight: "600"}]}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .document-canvas {
+            aspect-ratio: 1 / 1.414;
+            width: 100%;
+            max-width: 850px;
+        }
+        @media print {
+            .no-print { display: none; }
+            .document-canvas { 
+                box-shadow: none; 
+                margin: 0;
+                width: 100%;
+                max-width: none;
+            }
+            body { background: white; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md overflow-hidden flex h-screen">
+<!-- NavigationDrawer -->
+<aside class="hidden md:flex flex-col py-xl space-y-base h-screen w-72 fixed left-0 top-0 z-40 bg-surface-container-low border-r border-outline-variant shadow-sm no-print">
+<div class="px-md mb-xl">
+<span class="font-headline-md text-headline-md font-semibold text-primary">LIMS Terminal</span>
+</div>
+<nav class="flex flex-col space-y-xs">
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface rounded-lg mx-sm px-md py-sm hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm font-Inter uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface rounded-lg mx-sm px-md py-sm hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="font-label-sm text-label-sm font-Inter uppercase tracking-widest">Samples</span>
+</a>
+<a class="flex items-center gap-md bg-primary-container text-on-primary-container rounded-lg mx-sm px-md py-sm" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-sm text-label-sm font-Inter uppercase tracking-widest">Reports</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface rounded-lg mx-sm px-md py-sm hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-label-sm font-Inter uppercase tracking-widest">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col md:ml-72 min-h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-margin h-16 bg-surface border-b border-outline-variant docked full-width top-0 z-50 no-print">
+<div class="flex items-center gap-md">
+<button class="md:hidden p-base text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-Inter text-primary">Informe de Resultados</h1>
+</div>
+<div class="flex items-center gap-md">
+<span class="text-on-surface-variant font-label-sm hidden sm:block">Lab Technician Profile</span>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline flex items-center justify-center overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a lab technician in a clean, white laboratory coat. The lighting is bright and sterile, reflecting a corporate medical environment. The background is a slightly blurred high-tech lab with glass equipment and glowing monitors. The overall aesthetic is professional, reliable, and corporate modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0YnOML19qU9fLTiJRClSmNfefvo8f8zgwnZFLzYk_nVmZVqRA0IbmelCYFh4bh7VrHyDFKz7cm3zIjijRQE0MuqlYJX79mIdT2Qem6aANw5zeMlontZH4ukPrNVQ_N6lIaXOWoPRbQ44EICLi6oR47aqaT1DLu1FELFv8M7gMIKoIFIHDhnhQNBFTsepRhAGfsCRp8qDIBIK1l7kp4y8ah4FybOu8lAdtHd_HhMRu0LnAYcyY030nVLBoxXLMfmUenn76LLT2A6Jc"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<main class="flex-1 overflow-y-auto bg-surface-container-lowest p-margin">
+<!-- Toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-md mb-xl no-print">
+<div class="flex items-center gap-sm">
+<button class="flex items-center gap-sm bg-primary text-on-primary px-lg py-sm rounded-full font-label-sm hover:opacity-90 transition-all shadow-md">
+<span class="material-symbols-outlined">download</span>
+                        Descargar PDF
+                    </button>
+<button class="flex items-center gap-sm border border-secondary text-secondary px-lg py-sm rounded-full font-label-sm hover:bg-secondary/10 transition-all">
+<span class="material-symbols-outlined">print</span>
+                        Imprimir
+                    </button>
+<button class="flex items-center gap-sm border border-secondary text-secondary px-lg py-sm rounded-full font-label-sm hover:bg-secondary/10 transition-all">
+<span class="material-symbols-outlined">send</span>
+                        Enviar al Cliente
+                    </button>
+</div>
+<div class="hidden lg:flex items-center gap-xs text-on-surface-variant italic">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span class="font-label-sm">Documento validado digitalmente según ISO 17025</span>
+</div>
+</div>
+<!-- Report Document Canvas -->
+<div class="document-canvas mx-auto bg-white text-slate-900 shadow-2xl p-xl flex flex-col font-sans mb-xl">
+<!-- Document Header -->
+<div class="flex items-start justify-between border-b-2 border-slate-800 pb-lg mb-lg">
+<div class="w-32 h-32 bg-slate-100 border border-slate-200 flex flex-col items-center justify-center p-sm text-center">
+<span class="material-symbols-outlined text-slate-400 text-4xl mb-xs">science</span>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">Logo del Laboratorio</span>
+</div>
+<div class="flex-1 px-lg text-center">
+<h2 class="text-xl font-extrabold text-slate-900 mb-xs">Control-Lab EPActg</h2>
+<p class="text-sm font-semibold text-slate-600">Laboratorio de Ensayo Ambiental</p>
+<p class="text-[10px] text-slate-500 mt-base">Acreditación ISO/IEC 17025:2017</p>
+</div>
+<div class="w-48 text-right space-y-xs">
+<div class="bg-slate-900 text-white p-xs text-xs font-bold px-sm">
+                            Informe No: RPT-2023-452
+                        </div>
+<div class="text-[11px] font-bold text-slate-800">
+                            Cliente: <span class="font-medium">AgroIndustrial S.A.</span>
+</div>
+<div class="text-[11px] font-bold text-slate-800">
+                            Fecha de Emisión: <span class="font-medium">24 Oct 2023</span>
+</div>
+</div>
+</div>
+<!-- Information Section -->
+<section class="mb-xl">
+<h3 class="bg-slate-100 px-sm py-xs text-xs font-bold border-l-4 border-slate-800 mb-md uppercase tracking-wider">Información de la Muestra</h3>
+<div class="grid grid-cols-2 gap-x-xl gap-y-sm text-sm">
+<div class="flex justify-between border-b border-slate-100 pb-xs">
+<span class="font-bold text-slate-600">ID Muestra:</span>
+<span class="text-slate-900 font-medium">LAB-2023-001</span>
+</div>
+<div class="flex justify-between border-b border-slate-100 pb-xs">
+<span class="font-bold text-slate-600">Matriz:</span>
+<span class="text-slate-900 font-medium">Agua Superficial</span>
+</div>
+<div class="flex justify-between border-b border-slate-100 pb-xs">
+<span class="font-bold text-slate-600">Fecha de Recolección:</span>
+<span class="text-slate-900 font-medium">22 Oct 2023</span>
+</div>
+<div class="flex justify-between border-b border-slate-100 pb-xs">
+<span class="font-bold text-slate-600">Punto de Muestreo:</span>
+<span class="text-slate-900 font-medium">Estación Norte</span>
+</div>
+</div>
+</section>
+<!-- Results Table -->
+<section class="mb-xl flex-1">
+<h3 class="bg-slate-100 px-sm py-xs text-xs font-bold border-l-4 border-slate-800 mb-md uppercase tracking-wider">Resultados Analíticos</h3>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 border-y border-slate-300">
+<th class="py-sm px-md text-xs font-bold text-slate-700">Parámetro</th>
+<th class="py-sm px-md text-xs font-bold text-slate-700">Resultado</th>
+<th class="py-sm px-md text-xs font-bold text-slate-700">Unidades</th>
+<th class="py-sm px-md text-xs font-bold text-slate-700">Método</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="border-b border-slate-100">
+<td class="py-md px-md font-medium">pH</td>
+<td class="py-md px-md font-bold text-slate-900">7.2</td>
+<td class="py-md px-md text-slate-600">Units: pH</td>
+<td class="py-md px-md text-xs italic text-slate-500">SM 4500-H+ B</td>
+</tr>
+<tr class="border-b border-slate-100">
+<td class="py-md px-md font-medium">Conductividad</td>
+<td class="py-md px-md font-bold text-slate-900">1520</td>
+<td class="py-md px-md text-slate-600">µS/cm</td>
+<td class="py-md px-md text-xs italic text-slate-500">SM 2510 B</td>
+</tr>
+<tr class="border-b border-slate-100">
+<td class="py-md px-md font-medium">Turbiedad</td>
+<td class="py-md px-md font-bold text-slate-900">0.45</td>
+<td class="py-md px-md text-slate-600">NTU</td>
+<td class="py-md px-md text-xs italic text-slate-500">EPA 180.1</td>
+</tr>
+</tbody>
+</table>
+</section>
+<!-- Technical Area -->
+<section class="mb-xl">
+<h3 class="bg-slate-100 px-sm py-xs text-xs font-bold border-l-4 border-slate-800 mb-sm uppercase tracking-wider">Observaciones</h3>
+<div class="p-md bg-slate-50 border border-slate-200 rounded-sm italic text-sm text-slate-700 leading-relaxed">
+                        "Los resultados cumplen con los límites establecidos en la normativa vigente para aguas superficiales tipo A. El muestreo se realizó bajo condiciones climáticas estables."
+                    </div>
+</section>
+<!-- Footer -->
+<div class="mt-auto pt-xl border-t border-slate-200 flex justify-between items-end">
+<div class="text-[10px] text-slate-400 max-w-[60%]">
+                        Este informe no puede ser reproducido parcialmente sin la aprobación por escrito del laboratorio. Los resultados solo corresponden a la muestra ensayada.
+                    </div>
+<div class="text-center flex flex-col items-center">
+<div class="w-48 border-b border-slate-900 mb-xs">
+<img alt="Signature" class="mx-auto h-12 opacity-80 mix-blend-multiply" data-alt="A stylized digital signature in blue ink on a white background. The signature is elegant and professional, belonging to a clinical researcher. There is a small circular official laboratory stamp partially overlapping the signature. The aesthetic is extremely formal and standardized." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4s4KuRUs_CmWb0la3Y2K4W-ZIiOvgB7f_Tp7e680U8tmOAR4frAMK3B_xwhqh0Y2rmjgyowVOBTjbEMj9ugvZYFLreL_JntHm970qfpejckXD0AbJAiVtcpbgSndHbKpOg5E5NfQMWxy-oNyso9-SAZZ4LYrgXrrsGMSsqxpaNk2LRrgWFcRO0c99sdtBe7TzAGmJJ5D4XNsxUsgqEu6KgmKAbSyCQ1x7t-m7OWENhJt7AU75b3DDSkDlGnnK6iTf5qq0NwXOhJcq"/>
+</div>
+<p class="text-xs font-bold text-slate-900">Dr. Carlos Méndez</p>
+<p class="text-[10px] text-slate-600 uppercase">Coordinador de Laboratorio</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile FAB suppression as per instructions for Details screen -->
+</div>
+</body></html>

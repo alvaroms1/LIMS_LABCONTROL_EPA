@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventario de Reactivos - Control Lab EPA CTG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#002200",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#e6b6f1",
+                    "inverse-surface": "#2f3131",
+                    "tertiary": "#775083",
+                    "on-surface": "#1a1c1c",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#a3f0f3",
+                    "on-secondary-fixed": "#002021",
+                    "surface-container-high": "#e8e8e8",
+                    "primary-fixed": "#77ff61",
+                    "on-tertiary-container": "#5f396a",
+                    "on-secondary-fixed-variant": "#004f52",
+                    "surface-bright": "#f9f9f9",
+                    "secondary": "#09696c",
+                    "surface": "#f9f9f9",
+                    "secondary-container": "#a0edf0",
+                    "surface-container-highest": "#e2e2e2",
+                    "tertiary-container": "#d5a6e0",
+                    "primary-container": "#09d308",
+                    "on-tertiary-fixed-variant": "#5e386a",
+                    "surface-variant": "#e2e2e2",
+                    "inverse-on-surface": "#f1f1f1",
+                    "on-tertiary-fixed": "#2e0a3b",
+                    "tertiary-fixed": "#fad7ff",
+                    "secondary-fixed-dim": "#87d3d6",
+                    "on-background": "#1a1c1c",
+                    "inverse-primary": "#31e526",
+                    "background": "#f9f9f9",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#006e00",
+                    "on-primary-fixed-variant": "#005300",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#005400",
+                    "surface-container-low": "#f3f3f3",
+                    "on-surface-variant": "#3c4b37",
+                    "outline-variant": "#bbcbb2",
+                    "on-secondary-container": "#136d70",
+                    "primary-fixed-dim": "#31e526",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#dadada",
+                    "surface-tint": "#006e00",
+                    "outline": "#6c7b65",
+                    "surface-container": "#eeeeee",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "margin": "24px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "base": "4px",
+                    "lg": "24px",
+                    "gutter": "20px",
+                    "xs": "4px"
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-20">
+<!-- Header / TopAppBar -->
+<header class="sticky top-0 z-40 flex items-center justify-between bg-surface-container-lowest/80 backdrop-blur-md p-4 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="text-on-surface" data-icon="menu">
+<span class="material-symbols-outlined">menu</span>
+</div>
+<h1 class="text-headline-md text-on-surface truncate">Control Lab EPA CTG</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="text-primary" data-icon="notifications">
+<span class="material-symbols-outlined">notifications</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-xs">
+                US
+            </div>
+</div>
+</header>
+<main class="p-4 space-y-6">
+<!-- Dashboard / Alerts Section -->
+<section>
+<h2 class="text-label-sm uppercase tracking-widest text-on-surface-variant mb-3 px-1">Alertas de Inventario</h2>
+<div class="grid grid-cols-3 gap-3">
+<!-- Caducidad: Amber/Critical -->
+<div class="flex flex-col gap-1 p-3 rounded-lg bg-error-container/20 border border-error/20">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="text-label-sm font-bold text-error">Crítico</span>
+</div>
+<p class="text-display-lg leading-none mt-1 text-on-error-container">7</p>
+<p class="text-[10px] font-semibold text-on-surface-variant">Caducidad</p>
+</div>
+<!-- Retesteo: Blue/Amber -->
+<div class="flex flex-col gap-1 p-3 rounded-lg bg-secondary-container/20 border border-secondary/20">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="text-label-sm font-bold text-secondary">Pend.</span>
+</div>
+<p class="text-display-lg leading-none mt-1 text-on-secondary-container">4</p>
+<p class="text-[10px] font-semibold text-on-surface-variant">Retesteo</p>
+</div>
+<!-- Stock Bajo: Red -->
+<div class="flex flex-col gap-1 p-3 rounded-lg bg-error-container/40 border border-error">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-label-sm font-bold text-error">Alerta</span>
+</div>
+<p class="text-display-lg leading-none mt-1 text-on-error-container">12</p>
+<p class="text-[10px] font-semibold text-on-surface-variant">Stock Bajo</p>
+</div>
+</div>
+</section>
+<!-- Registration Form Card -->
+<section class="bg-surface-container-lowest p-6 rounded-lg border border-outline-variant shadow-sm">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">biotech</span>
+<h3 class="text-headline-md">Registro de Reactivo</h3>
+</div>
+<form class="space-y-4">
+<!-- Reagent Code -->
+<div>
+<label class="block text-label-sm text-on-surface-variant mb-1 ml-1">Código del Reactivo</label>
+<div class="flex gap-2">
+<div class="relative flex-1">
+<input class="w-full bg-surface-container-low border-outline-variant rounded-full px-4 py-2 text-body-md focus:ring-2 focus:ring-secondary focus:border-secondary outline-none" placeholder="REF-00982-LAB" type="text"/>
+</div>
+<button class="bg-surface-container-high p-2 rounded-full text-on-surface-variant hover:bg-surface-container-highest transition-colors" type="button">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+<!-- Reagent Name -->
+<div>
+<label class="block text-label-sm text-on-surface-variant mb-1 ml-1">Nombre del Reactivo</label>
+<input class="w-full bg-surface-container-low border-outline-variant rounded-full px-4 py-2 text-body-md focus:ring-2 focus:ring-secondary focus:border-secondary outline-none" placeholder="Ácido Sulfúrico 98% ACS Grade" type="text"/>
+</div>
+<!-- Quantity / Mass -->
+<div>
+<label class="block text-label-sm text-on-surface-variant mb-1 ml-1">Cantidad / Masa</label>
+<div class="flex items-center bg-surface-container-low border border-outline-variant rounded-full overflow-hidden">
+<input class="flex-1 bg-transparent border-none px-4 py-2 text-body-md focus:ring-0 outline-none" placeholder="2.5" type="number"/>
+<select class="bg-surface-container-highest border-none text-label-sm px-4 py-2 focus:ring-0">
+<option>Ltrs</option>
+<option>Kg</option>
+<option>ml</option>
+<option>gr</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Manufacturer -->
+<div>
+<label class="block text-label-sm text-on-surface-variant mb-1 ml-1">Fabricante</label>
+<input class="w-full bg-surface-container-low border-outline-variant rounded-full px-4 py-2 text-body-md focus:ring-2 focus:ring-secondary focus:border-secondary outline-none" placeholder="Merck KGaA" type="text"/>
+</div>
+<!-- Supplier -->
+<div>
+<label class="block text-label-sm text-on-surface-variant mb-1 ml-1">Proveedor</label>
+<input class="w-full bg-surface-container-low border-outline-variant rounded-full px-4 py-2 text-body-md focus:ring-2 focus:ring-secondary focus:border-secondary outline-none" placeholder="Sigma-Aldrich" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Seller -->
+<div>
+<label class="block text-label-sm text-on-surface-variant mb-1 ml-1">Vendedor</label>
+<input class="w-full bg-surface-container-low border-outline-variant rounded-full px-4 py-2 text-body-md focus:ring-2 focus:ring-secondary focus:border-secondary outline-none" placeholder="Distribuidora Química" type="text"/>
+</div>
+<!-- Grade Dropdown -->
+<div>
+<label class="block text-label-sm text-on-surface-variant mb-1 ml-1">Grado (Grade)</label>
+<select class="w-full bg-surface-container-low border-outline-variant rounded-full px-4 py-2 text-body-md focus:ring-2 focus:ring-secondary focus:border-secondary outline-none appearance-none">
+<option>ACS Grade</option>
+<option>HPLC Grade</option>
+<option>Técnico</option>
+<option>Farmacéutico</option>
+</select>
+</div>
+</div>
+<!-- Technical Data Drag & Drop -->
+<div class="pt-2">
+<label class="block text-label-sm text-on-surface-variant mb-2 ml-1">Documentación Técnica (MSDS/CoA)</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-6 bg-surface-container-low flex flex-col items-center justify-center text-center group hover:border-secondary transition-colors cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary-container/30 flex items-center justify-center mb-2 group-hover:bg-secondary-container/50 transition-colors">
+<span class="material-symbols-outlined text-secondary">cloud_upload</span>
+</div>
+<p class="text-body-md font-medium text-on-surface">Arrastra o selecciona archivos</p>
+<p class="text-label-sm text-on-surface-variant">PDF, JPG o PNG hasta 10MB</p>
+</div>
+</div>
+<!-- Action Button -->
+<div class="pt-4">
+<button class="w-full bg-primary text-on-primary font-bold py-4 rounded-full flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-all" type="submit">
+<span class="material-symbols-outlined">shopping_cart_checkout</span>
+                        Generar Solicitud de Compra
+                    </button>
+</div>
+</form>
+</section>
+<!-- Illustration / Context Card -->
+<div class="relative h-48 rounded-lg overflow-hidden border border-outline-variant group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A clean and modern clinical laboratory setting with rows of organized chemical reagents in amber glass bottles. The scene is illuminated by cool, high-key white lighting, reflecting off white sterile countertops. The overall atmosphere is professional, precise, and highly technological, featuring a color palette dominated by whites, subtle grays, and accents of forest green." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSaRG-kUvsDbdvN1G17gBnjwUO_J0SAT4yWNmpGSQmAUhhUD1szfWyhu3F6GFPDcAnBmRAED6SwfgwAMm8kTokz3CXMU795hoAmmGBKBDd5ulGsnDo3rb_ha7pQBN454IVwk7MhG0Osqoa4O0iwYN91jPrbZgdpkxI3kX1osTrWFhK1TKVGe697_QpG_gorFwsHesXz0AezOV_gDRgAitbEEVmtitUXLXTuyTMDYOTmhd7o0Oi5Q_4qhNxdo8XtKzxheBUvgvs_zOo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 to-transparent flex flex-col justify-end p-4">
+<p class="text-on-primary font-bold text-body-lg">Optimización de Reactivos</p>
+<p class="text-on-primary/80 text-label-sm">Mantén el stock validado y reduce desperdicios operativos.</p>
+</div>
+</div>
+</main>
+<!-- Navigation Drawer Overlay (Simulated) -->
+<!-- This part represents the logic requirement: "Sidebar navigation (drawer)" -->
+<div class="hidden fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm">
+<div class="h-full w-4/5 bg-surface-container-lowest p-6 shadow-2xl">
+<div class="flex items-center gap-3 mb-8">
+<div class="p-2 bg-primary-container rounded-lg">
+<span class="material-symbols-outlined text-on-primary-container">science</span>
+</div>
+<h2 class="text-headline-md font-bold">EPA LIMS</h2>
+</div>
+<nav class="space-y-2">
+<a class="flex items-center gap-4 p-3 rounded-full hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">Panel de Control</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-full bg-primary-container text-on-primary-container" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory</span>
+<span class="font-bold">Inventario de Reactivos</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-full hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="font-medium">Gestión de Muestras</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-full hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-medium">Reportes Técnicos</span>
+</a>
+<hr class="border-outline-variant my-4"/>
+<a class="flex items-center gap-4 p-3 rounded-full hover:bg-surface-container text-error" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-medium">Cerrar Sesión</span>
+</a>
+</nav>
+</div>
+</div>
+<!-- Bottom Navigation Bar (Shared Style) -->
+<nav class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/90 backdrop-blur-lg border-t border-outline-variant px-6 py-2 flex justify-between items-center">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-semibold">Inicio</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">Flask</span>
+<span class="text-[10px] font-bold">Inventario</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">barcode_scanner</span>
+<span class="text-[10px] font-semibold">Escaneo</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-[10px] font-semibold">Perfil</span>
+</a>
+</nav>
+</body></html>

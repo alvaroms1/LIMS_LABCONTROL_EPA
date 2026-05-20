@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SGC - Control Lab EPA CTG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-sidebar {
+            background: rgba(26, 28, 28, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#a3f0f3",
+                        "secondary-fixed-dim": "#87d3d6",
+                        "tertiary-container": "#d5a6e0",
+                        "primary": "#006e00",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#005400",
+                        "on-secondary-fixed": "#002021",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#1a1c1c",
+                        "on-surface-variant": "#3c4b37",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-fixed": "#002200",
+                        "on-background": "#1a1c1c",
+                        "tertiary-fixed": "#fad7ff",
+                        "tertiary": "#775083",
+                        "secondary-container": "#a0edf0",
+                        "primary-fixed-dim": "#31e526",
+                        "surface": "#f9f9f9",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#6c7b65",
+                        "on-tertiary-container": "#5f396a",
+                        "surface-container": "#eeeeee",
+                        "primary-container": "#09d308",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f3f3f3",
+                        "primary-fixed": "#77ff61",
+                        "secondary": "#09696c",
+                        "on-primary-fixed-variant": "#005300",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#006e00",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#136d70",
+                        "inverse-surface": "#2f3131",
+                        "surface-container-high": "#e8e8e8",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f9f9f9",
+                        "on-secondary-fixed-variant": "#004f52",
+                        "on-tertiary-fixed-variant": "#5e386a",
+                        "background": "#f9f9f9",
+                        "surface-container-highest": "#e2e2e2",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#e6b6f1",
+                        "on-tertiary-fixed": "#2e0a3b",
+                        "outline-variant": "#bbcbb2",
+                        "inverse-primary": "#31e526",
+                        "surface-dim": "#dadada",
+                        "scientific-blue": "#2563eb",
+                        "ecological-green": "#059669"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "20px",
+                        "md": "16px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "margin": "24px",
+                        "lg": "24px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- Mobile Screen Wrapper -->
+<div class="relative flex min-h-screen w-full flex-col bg-background overflow-x-hidden">
+<!-- Header Section -->
+<header class="sticky top-0 z-40 flex items-center justify-between bg-surface-container-lowest px-4 py-4 border-b border-surface-variant shadow-sm">
+<div class="flex items-center gap-3">
+<div class="bg-scientific-blue rounded-lg p-1 text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lab_profile</span>
+</div>
+<h1 class="text-headline-md text-on-surface tracking-tight">Control Lab EPA CTG</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined">search</span>
+</button>
+<div class="h-8 w-8 rounded-full border-2 border-ecological-green overflow-hidden">
+<img alt="Avatar" class="h-full w-full object-cover" data-alt="A professional close-up portrait of a female scientist wearing a clean white lab coat and a focused expression. The background is a soft-focus clinical laboratory with modern diagnostic equipment in shades of white and surgical blue. High-key lighting highlights her professional features, evoking trust and scientific precision in a clean-lab environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPTO8mgUuioKXbpkizgUJxWLjCfrXAXt7CFFvhZTRV_WF9A4maAdkm5hnaoSM4Nw9XZJHl8GReR05R0m901TMgzKrsUboYxyyQj_20VN1F3PU2d44GW7sfxD_VKbp3PLvWh1zqtXue3sdYOa5Yc7XF4LywxnwR-VKPjRL7ATpgSU_jPImuw2cBtMtbJQYwKJJOgzxgB45yHbMX74tzhbfHQBsPX9Mvwjl3mGblSYSHztjyuroVJI-fkSmHV6zQ7NMQUwbaU0cM39XE"/>
+</div>
+</div>
+</header>
+<!-- Tab Navigation -->
+<nav class="bg-surface-container-lowest sticky top-[72px] z-30">
+<div class="flex overflow-x-auto no-scrollbar border-b border-surface-variant px-2">
+<a class="flex-none px-4 py-3 text-label-sm font-bold border-b-2 border-scientific-blue text-scientific-blue whitespace-nowrap" href="#">Control Documental</a>
+<a class="flex-none px-4 py-3 text-label-sm font-semibold border-b-2 border-transparent text-on-surface-variant whitespace-nowrap" href="#">Riesgos y Procesos</a>
+<a class="flex-none px-4 py-3 text-label-sm font-semibold border-b-2 border-transparent text-on-surface-variant whitespace-nowrap" href="#">Auditorías y NC</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 p-4 pb-24 space-y-6">
+<!-- Documental Control Filter Chips -->
+<section class="flex gap-2 overflow-x-auto no-scrollbar py-2">
+<button class="px-4 py-1.5 rounded-full bg-scientific-blue text-white text-body-md font-medium whitespace-nowrap shadow-sm">Todos</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant text-body-md font-medium whitespace-nowrap border border-outline-variant">Manuales</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant text-body-md font-medium whitespace-nowrap border border-outline-variant">POEs</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant text-body-md font-medium whitespace-nowrap border border-outline-variant">Formatos</button>
+</section>
+<!-- Document List (ISO 17025 Context) -->
+<section class="space-y-4">
+<h3 class="text-label-sm text-outline font-bold uppercase tracking-widest px-1">Documentos Maestros</h3>
+<!-- Document Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-variant p-4 shadow-sm flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="h-10 w-10 rounded bg-red-50 flex items-center justify-center text-red-600 border border-red-100">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+</div>
+<div>
+<h4 class="text-body-lg font-bold text-on-surface">Manual de Calidad</h4>
+<p class="text-body-md text-outline font-mono">MC-01 | Rev. 05</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-ecological-green/10 text-ecological-green text-[10px] font-bold uppercase border border-ecological-green/20">Vigente</span>
+</div>
+<div class="grid grid-cols-2 gap-4 border-t border-surface-variant pt-3">
+<div>
+<p class="text-[10px] text-outline uppercase font-bold tracking-tighter">Próx. Revisión</p>
+<p class="text-body-md font-semibold text-on-surface">2024-12-31</p>
+</div>
+<div class="flex justify-end gap-2">
+<button class="p-2 bg-surface-container-high rounded-lg text-on-surface-variant border border-outline-variant">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+<button class="p-2 bg-scientific-blue text-white rounded-lg shadow-md">
+<span class="material-symbols-outlined text-sm">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Document Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-variant p-4 shadow-sm flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="h-10 w-10 rounded bg-blue-50 flex items-center justify-center text-scientific-blue border border-blue-100">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<div>
+<h4 class="text-body-lg font-bold text-on-surface">POE: Manejo de Muestras</h4>
+<p class="text-body-md text-outline font-mono">POE-T-04 | Rev. 03</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-ecological-green/10 text-ecological-green text-[10px] font-bold uppercase border border-ecological-green/20">Vigente</span>
+</div>
+<div class="grid grid-cols-2 gap-4 border-t border-surface-variant pt-3">
+<div>
+<p class="text-[10px] text-outline uppercase font-bold tracking-tighter">Próx. Revisión</p>
+<p class="text-body-md font-semibold text-on-surface">2025-03-15</p>
+</div>
+<div class="flex justify-end gap-2">
+<button class="p-2 bg-surface-container-high rounded-lg text-on-surface-variant border border-outline-variant">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+<button class="p-2 bg-scientific-blue text-white rounded-lg shadow-md">
+<span class="material-symbols-outlined text-sm">download</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Visual Summary: Risks & Processes -->
+<section class="space-y-4">
+<h3 class="text-label-sm text-outline font-bold uppercase tracking-widest px-1">Riesgos y Procesos</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-2xl border border-surface-variant text-center space-y-2">
+<div class="text-error text-headline-lg font-bold">12%</div>
+<p class="text-[10px] font-bold uppercase text-outline">Riesgos Críticos</p>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full" style="width: 12%"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-2xl border border-surface-variant text-center space-y-2">
+<div class="text-ecological-green text-headline-lg font-bold">98%</div>
+<p class="text-[10px] font-bold uppercase text-outline">Efectividad Control</p>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-ecological-green h-full" style="width: 98%"></div>
+</div>
+</div>
+</div>
+<div class="relative rounded-2xl overflow-hidden border border-surface-variant h-40">
+<img alt="Mapa de Procesos" class="h-full w-full object-cover" data-alt="A sophisticated data visualization dashboard showing an interconnected process map for a clinical laboratory. The screen displays flowing lines and nodes representing sample lifecycle, from collection to reporting. The aesthetic is ultra-modern, using a background of dark charcoal with neon scientific blue and ecological green data points. Soft lighting from the digital screen reflects scientific precision and technical complexity in a high-tech lab setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI6ds0fBzJB_exzIN0Iur-UF5i0NKc8l039POGYsAKx9FO_PFeOstNkPzEmnpSL9A6uPBpeG1zacB056zUA2suOxiPtBrYXoNuTiXwDbR8Wzqmq8hq8hKen3ftlSoK523ayuRYWuB0z0m8AfuCzvf8TnAdC9BVeORK6kagk_KSlOVd2JuVMVE2XppSXU93Pi7Hwa609N9uJexlw5nX1VbbFP0deVcbBLIa1AgMuRuDIaMt9kGxoqcfxayeXoW66kt2XjYoPsAhGggV"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-4">
+<p class="text-white text-body-md font-semibold">Mapa de Procesos Estratégicos v4.2</p>
+</div>
+</div>
+</section>
+<!-- Audit Board (Kanban Cards) -->
+<section class="space-y-4">
+<div class="flex justify-between items-center px-1">
+<h3 class="text-label-sm text-outline font-bold uppercase tracking-widest">Hallazgos y NC</h3>
+<button class="text-scientific-blue text-body-md font-bold">Ver Todo</button>
+</div>
+<div class="flex gap-4 overflow-x-auto no-scrollbar pb-4 px-1">
+<!-- Kanban Card 1 -->
+<div class="flex-none w-64 bg-surface-container-lowest border-l-4 border-error p-4 rounded-xl shadow-sm border-y border-r border-surface-variant space-y-3">
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-bold bg-error/10 text-error px-2 py-0.5 rounded uppercase">Abierta</span>
+<span class="text-[10px] font-mono text-outline">NC-2023-084</span>
+</div>
+<p class="text-body-md font-bold text-on-surface line-clamp-2">Desviación en temperatura de incubadora B-12 en Microbiología.</p>
+<div class="flex items-center gap-2 pt-2 border-t border-surface-variant">
+<span class="material-symbols-outlined text-sm text-outline">history</span>
+<p class="text-[10px] text-outline">Hace 2 días</p>
+</div>
+</div>
+<!-- Kanban Card 2 -->
+<div class="flex-none w-64 bg-surface-container-lowest border-l-4 border-amber-500 p-4 rounded-xl shadow-sm border-y border-r border-surface-variant space-y-3">
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-bold bg-amber-500/10 text-amber-600 px-2 py-0.5 rounded uppercase">En Proceso</span>
+<span class="text-[10px] font-mono text-outline">AC-2023-112</span>
+</div>
+<p class="text-body-md font-bold text-on-surface line-clamp-2">Actualización de registros de capacitación técnica 17025.</p>
+<div class="flex items-center gap-2 pt-2 border-t border-surface-variant">
+<span class="material-symbols-outlined text-sm text-outline">history</span>
+<p class="text-[10px] text-outline">Hace 5 horas</p>
+</div>
+</div>
+<!-- Kanban Card 3 -->
+<div class="flex-none w-64 bg-surface-container-lowest border-l-4 border-ecological-green p-4 rounded-xl shadow-sm border-y border-r border-surface-variant space-y-3">
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-bold bg-ecological-green/10 text-ecological-green px-2 py-0.5 rounded uppercase">Cerrada</span>
+<span class="text-[10px] font-mono text-outline">NC-2023-012</span>
+</div>
+<p class="text-body-md font-bold text-on-surface line-clamp-2">Validación de nuevo método espectrofotométrico completada.</p>
+<div class="flex items-center gap-2 pt-2 border-t border-surface-variant">
+<span class="material-symbols-outlined text-sm text-outline">check_circle</span>
+<p class="text-[10px] text-outline">Resuelto: 10/10/23</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<div class="fixed bottom-24 right-4 z-50">
+<button class="h-14 w-14 rounded-full bg-scientific-blue text-white shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+</div>
+<!-- Shared Bottom Navigation (Strict Implementation) -->
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-surface-container-lowest border-t border-surface-variant px-4 pb-6 pt-2 flex justify-between items-center shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-on-surface-variant" href="#">
+<div class="text-on-surface-variant flex h-8 items-center justify-center" data-icon="ChartBar" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined">bar_chart</span>
+</div>
+<p class="text-[10px] font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-on-surface-variant" href="#">
+<div class="text-on-surface-variant flex h-8 items-center justify-center" data-icon="Flask" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined">science</span>
+</div>
+<p class="text-[10px] font-medium leading-normal">LIMS</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-scientific-blue" href="#">
+<div class="text-scientific-blue flex h-8 items-center justify-center" data-icon="ShieldCheck" data-size="24px" data-weight="fill">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<p class="text-[10px] font-bold leading-normal">SGC</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-on-surface-variant" href="#">
+<div class="text-on-surface-variant flex h-8 items-center justify-center" data-icon="User" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined">person</span>
+</div>
+<p class="text-[10px] font-medium leading-normal">Perfil</p>
+</a>
+</div>
+</div>
+<!-- Glassmorphic Sidebar (Hidden by default on mobile, can be toggled) -->
+<div class="hidden fixed inset-0 z-[60] bg-black/20 backdrop-blur-sm">
+<aside class="glass-sidebar w-4/5 h-full p-6 text-white flex flex-col gap-8 shadow-2xl transform transition-transform duration-300">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 bg-scientific-blue rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">biotech</span>
+</div>
+<h2 class="text-headline-md font-bold">EPA Lab</h2>
+</div>
+<nav class="flex-1 space-y-4">
+<a class="flex items-center gap-4 p-3 bg-white/10 rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-body-lg font-medium">Control Documental</span>
+</a>
+<a class="flex items-center gap-4 p-3 hover:bg-white/5 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-body-lg font-medium">Riesgos</span>
+</a>
+<a class="flex items-center gap-4 p-3 hover:bg-white/5 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="text-body-lg font-medium">Auditorías</span>
+</a>
+<a class="flex items-center gap-4 p-3 hover:bg-white/5 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-body-lg font-medium">Configuración</span>
+</a>
+</nav>
+<div class="p-4 bg-scientific-blue/20 rounded-2xl border border-white/10">
+<p class="text-xs text-blue-200 uppercase font-bold tracking-widest mb-1">Status ISO 17025</p>
+<div class="flex items-center justify-between">
+<span class="text-lg font-bold">Certificado</span>
+<span class="material-symbols-outlined text-ecological-green">check_circle</span>
+</div>
+</div>
+</aside>
+</div>
+</body></html>

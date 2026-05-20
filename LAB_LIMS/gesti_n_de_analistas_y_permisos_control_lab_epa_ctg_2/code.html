@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Control-Lab EPActg - Gestión de Analistas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f9f9f9",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#09696c",
+                        "inverse-primary": "#31e526",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-tertiary-fixed-variant": "#5e386a",
+                        "on-primary-fixed-variant": "#005300",
+                        "on-tertiary-fixed": "#2e0a3b",
+                        "on-primary-fixed": "#002200",
+                        "on-tertiary-container": "#5f396a",
+                        "primary-fixed": "#77ff61",
+                        "primary-container": "#09d308",
+                        "surface-dim": "#dadada",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eeeeee",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#136d70",
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface-tint": "#006e00",
+                        "on-secondary-fixed-variant": "#004f52",
+                        "secondary-fixed": "#a3f0f3",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#87d3d6",
+                        "primary": "#006e00",
+                        "secondary-container": "#a0edf0",
+                        "tertiary-fixed": "#fad7ff",
+                        "on-background": "#1a1c1c",
+                        "error-container": "#ffdad6",
+                        "surface": "#f9f9f9",
+                        "tertiary-container": "#d5a6e0",
+                        "on-surface-variant": "#3c4b37",
+                        "tertiary": "#775083",
+                        "on-secondary-fixed": "#002021",
+                        "surface-container-high": "#e8e8e8",
+                        "outline-variant": "#bbcbb2",
+                        "outline": "#6c7b65",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2f3131",
+                        "tertiary-fixed-dim": "#e6b6f1",
+                        "background": "#f9f9f9",
+                        "on-primary-container": "#005400",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container-low": "#f3f3f3",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#31e526",
+                        "on-surface": "#1a1c1c",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "20px",
+                        "margin": "24px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background flex h-screen overflow-hidden">
+<!-- Navigation Drawer -->
+<aside class="hidden md:flex h-screen w-72 fixed left-0 top-0 z-40 bg-surface-container-low border-r border-outline-variant shadow-sm flex-col py-xl space-y-base">
+<div class="px-margin mb-xl">
+<h1 class="font-headline-md text-headline-md font-semibold text-primary">LIMS Terminal</h1>
+<p class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mt-base">Laboratory Control</p>
+</div>
+<nav class="flex flex-col flex-grow">
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-lg mx-sm px-md py-sm" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-lg mx-sm px-md py-sm" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="font-label-sm uppercase tracking-widest">Samples</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-lg mx-sm px-md py-sm" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-sm uppercase tracking-widest">Reports</span>
+</a>
+<a class="flex items-center gap-md bg-primary-container text-on-primary-container rounded-lg mx-sm px-md py-sm ring-2 ring-secondary ring-offset-2 ring-offset-surface-dim" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm uppercase tracking-widest">Settings</span>
+</a>
+</nav>
+<div class="px-margin mt-auto">
+<div class="p-md rounded-lg bg-surface-container border border-outline-variant">
+<p class="font-label-sm text-secondary font-bold mb-xs">ISO 17025 COMPLIANCE</p>
+<p class="text-[10px] leading-tight text-on-surface-variant">Validated Environment v.2.4.1</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-grow md:ml-72 flex flex-col h-full overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-margin h-16 bg-surface border-b border-outline-variant docked full-width top-0 z-50">
+<div class="flex items-center gap-md">
+<button class="md:hidden p-base hover:bg-surface-container-highest transition-colors rounded-full">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h2 class="font-display-lg text-display-lg font-bold text-primary tracking-tight">Control-Lab EPActg</h2>
+</div>
+<div class="flex items-center gap-lg">
+<div class="hidden lg:flex flex-col text-right">
+<span class="font-label-sm text-on-surface">Admin Global</span>
+<span class="text-[10px] text-secondary">ID: EP-7729-24</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center border-2 border-surface shadow-sm overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a laboratory technician wearing a white lab coat and safety goggles in a sterile medical environment. The background is a brightly lit modern laboratory with blue and green technological equipment. The style is clean, corporate, and high-definition photography with soft focus on the equipment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0G4aPDQiC33O2Axao851R2crRTygoc8Jr4nA7VjrGB9B8ddnFPSOtlDA8Gjd7oEvECgHNzEA6LprG81q-b_U2bPN1bI8ZWDqUatPS5jM1dbgPxpQ3B2kQkgoHkv8GRdAN0V9kFAqQNzyb0X6ju4S-U8-wobTYW2wR2SsI4dVFXSwizwdSIQY4fDgpGZN48hf5aLwttrCrgIir_0zB_0SVKXYdGITzHg85xmnpTfRl1ztLjk_zhYG2F-naxSYOgLBKkiGAAMQp7fjb"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Content Canvas -->
+<section class="flex-grow overflow-y-auto bg-background p-margin lg:p-xl space-y-xl">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Gestión de Analistas y Permisos</h3>
+<p class="font-body-md text-on-surface-variant mt-xs max-w-2xl">Administre el personal certificado y defina niveles de acceso específicos para el cumplimiento de normativas de calidad ISO 17025.</p>
+</div>
+<div class="flex items-center gap-sm">
+<span class="px-md py-xs bg-secondary-container text-on-secondary-container rounded-full font-label-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">lock_person</span>
+                        SISTEMA ENCRIPTADO
+                    </span>
+</div>
+</div>
+<!-- Bento Layout Container -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- Section 1: Active Analysts List (Wide) -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-lg border border-outline-variant overflow-hidden flex flex-col">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">group</span>
+<h4 class="font-headline-md text-headline-md text-on-surface">Analistas Activos</h4>
+</div>
+<div class="relative">
+<input class="pl-xl pr-md py-sm bg-white border border-outline-variant rounded-full text-body-md focus:ring-2 focus:ring-secondary focus:border-transparent transition-all outline-none w-64" placeholder="Buscar por ID o Nombre..." type="text"/>
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-widest">Analista</th>
+<th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-widest">Cargo</th>
+<th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-widest">Acceso</th>
+<th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-widest text-center">Estado</th>
+<th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-widest">Acción</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-primary-fixed/10 transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="Carlos Mendoza" data-alt="A medium close-up of a Hispanic male researcher with short dark hair, smiling confidently. He is wearing a modern teal laboratory scrub top. The lighting is crisp and cool, typical of a professional medical clinic. The visual style is clean, corporate and high-contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVYul4BuhI3YpnYwTKahiAcQt05vGH4lJ2x6MH5O-WqvntIUZuVir3Rf_1MPm4RZMjgjtWLczhcYVIg7MSJoEjOx7a2oCqq7FVXvr1-RDLeoBh4s5gwoKYhmXWqVp5K3ExyteWVCpFvmC3o6pJ9zKGEcDxRJF9CDTqIgrjtbq8QYpQ0XBPjM-jvpdOC1gU39tfgLSVKxtPFAN0fGTSoPQwPHxkCNhFTpVWtQCtAZc_kRgfqU9slmXGvDBIPoxof1aZumlgtV7z8OzI"/>
+</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Carlos Mendoza</p>
+<p class="text-[12px] text-on-surface-variant">c.mendoza@control-lab.com</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md text-on-surface">Especialista en Cromatografía</p>
+</td>
+<td class="px-lg py-md">
+<span class="font-data-mono px-sm py-xs bg-tertiary-container text-on-tertiary-container rounded text-xs font-bold uppercase">Senior Analyst</span>
+</td>
+<td class="px-lg py-md text-center">
+<span class="inline-flex items-center px-sm py-xs bg-primary-container/20 text-primary font-label-sm rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mr-xs"></span>
+                                            Activo
+                                        </span>
+</td>
+<td class="px-lg py-md">
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary-fixed/10 transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="Elena Rodriguez" data-alt="A portrait of a young professional woman with glasses and dark hair tied back. She is in a high-tech lab environment with white and silver laboratory equipment in the background. She is wearing a professional medical uniform in light cyan. The atmosphere is efficient and serious." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFXQY0KB8sAw6Hlp2ZpXvmgQaR_R_vIVH3re9fueuZJEKE3CtUQ_HOBa7iSvPPFGPoK7NWKgNjGoMHS-Jq5V1CVTlI7PrY3kFtdWMBKOJZuEJks2ixPUVhCrT1C2ZcBBbyTpsjJIgJxZVHS1qpgv68xJYuMmfzzS8aSGTMVj209LMOY7MIL-LP85a-2BKIogGt9bL2gvUBvLhFTjnJpONlPIeApf8FtD2MpS_1DqSE_XTb6PxF0NCY-Tck6fT_rNvqZpu7d280Q1jO"/>
+</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Elena Rodriguez</p>
+<p class="text-[12px] text-on-surface-variant">e.rodriguez@control-lab.com</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-md text-on-surface">Técnico de Muestreo</p>
+</td>
+<td class="px-lg py-md">
+<span class="font-data-mono px-sm py-xs bg-secondary-container text-on-secondary-container rounded text-xs font-bold uppercase">Junior Analyst</span>
+</td>
+<td class="px-lg py-md text-center">
+<span class="inline-flex items-center px-sm py-xs bg-primary-container/20 text-primary font-label-sm rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container mr-xs"></span>
+                                            Activo
+                                        </span>
+</td>
+<td class="px-lg py-md">
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary-fixed/10 transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md opacity-60">
+<div class="w-10 h-10 rounded-full bg-surface-dim flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="Jorge Herrera" data-alt="An older male laboratory manager with grey hair and a friendly but professional expression. He is wearing a white lab coat over a professional blue shirt. The background shows a library of medical records and folders. The visual style is bright, trustworthy and clinical." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-tkkbd3-zBTcbBgz78k94s2Lv-1nk7iPaJA5ImlcevIvt99F9qhNmNHrL7v-cPRvH5YVOI2heZrflWp0P0iu3N9PIPMYPuDjKWl6Vk03NTbQJ6Qy9ceEYv8K8Mrr4uxQh5AN0uMKqebGy9n5E8HasW97HaWh-rEcHkiofGnolCfn9yc02LAp3OxoqRGWV-IA8HWofo4gutoVO3euB1sjoiMmQ3UFZo0qQp-47mBeAY3y2V6z7W7gzkM_uUizDi6tLM8-Kk7nA_aUS"/>
+</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Jorge Herrera</p>
+<p class="text-[12px] text-on-surface-variant">j.herrera@control-lab.com</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md opacity-60">
+<p class="font-body-md text-on-surface">Supervisor de Calidad</p>
+</td>
+<td class="px-lg py-md opacity-60">
+<span class="font-data-mono px-sm py-xs bg-surface-container-highest text-on-surface-variant rounded text-xs font-bold uppercase">Coordinator</span>
+</td>
+<td class="px-lg py-md text-center">
+<span class="inline-flex items-center px-sm py-xs bg-error-container/20 text-error font-label-sm rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-error mr-xs"></span>
+                                            Inactivo
+                                        </span>
+</td>
+<td class="px-lg py-md">
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Section 2: Create New Analyst Form (Narrow Column) -->
+<div class="lg:col-span-4 space-y-xl">
+<div class="bg-white rounded-lg border border-outline-variant shadow-sm p-lg">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-secondary">person_add</span>
+<h4 class="font-headline-md text-headline-md text-on-surface">Crear Nuevo Analista</h4>
+</div>
+<form class="space-y-md">
+<div>
+<label class="block font-label-sm text-on-surface-variant mb-xs">Nombres</label>
+<input class="w-full px-md py-sm bg-surface-bright border border-outline-variant rounded focus:ring-2 focus:ring-secondary outline-none text-body-md transition-all" placeholder="Ej. Ricardo" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-on-surface-variant mb-xs">Apellidos</label>
+<input class="w-full px-md py-sm bg-surface-bright border border-outline-variant rounded focus:ring-2 focus:ring-secondary outline-none text-body-md transition-all" placeholder="Ej. Sanchez" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-on-surface-variant mb-xs">Correo Institucional</label>
+<input class="w-full px-md py-sm bg-surface-bright border border-outline-variant rounded focus:ring-2 focus:ring-secondary outline-none text-body-md transition-all" placeholder="usuario@control-lab.com" type="email"/>
+</div>
+<div>
+<label class="block font-label-sm text-on-surface-variant mb-xs">Cargo / Posición</label>
+<input class="w-full px-md py-sm bg-surface-bright border border-outline-variant rounded focus:ring-2 focus:ring-secondary outline-none text-body-md transition-all" placeholder="Ej. Analista de Suelos" type="text"/>
+</div>
+</form>
+</div>
+<!-- Informational Tip Card -->
+<div class="p-lg bg-secondary-container/30 border border-secondary/20 rounded-lg">
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-secondary mt-base">info</span>
+<div>
+<p class="font-body-md font-bold text-secondary">Aviso de Privacidad</p>
+<p class="text-[12px] leading-relaxed text-on-surface-variant mt-xs">La creación de usuarios genera un registro en la bitácora de auditoría (Audit Trail) conforme a los requerimientos de seguridad ISO 27001.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: Access Levels & Module Permissions (Full Width) -->
+<div class="lg:col-span-12 bg-white rounded-lg border border-outline-variant shadow-sm p-lg">
+<div class="flex items-center gap-sm mb-xl border-b border-outline-variant pb-md">
+<span class="material-symbols-outlined text-tertiary">key</span>
+<h4 class="font-headline-md text-headline-md text-on-surface">Niveles de Acceso y Permisos de Módulo</h4>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+<!-- Role Selector -->
+<div class="space-y-md">
+<div>
+<label class="block font-label-sm text-on-surface-variant mb-xs uppercase tracking-widest">Nivel de Acceso Principal</label>
+<select class="w-full px-md py-sm bg-surface-bright border border-outline-variant rounded-lg focus:ring-2 focus:ring-secondary outline-none text-body-md transition-all appearance-none cursor-pointer">
+<option>Admin - Acceso Total Sistema</option>
+<option>Coordinator - Supervisión y Validación</option>
+<option selected="">Senior Analyst - Análisis y Edición</option>
+<option>Junior Analyst - Registro de Datos</option>
+</select>
+</div>
+<p class="font-body-md text-on-surface-variant bg-surface-container p-md rounded-lg italic">
+                                "El nivel **Senior Analyst** permite la creación de muestras, edición de resultados y generación de pre-informes, pero requiere validación de un Coordinador para la firma final."
+                            </p>
+</div>
+<!-- Module Permissions Grid -->
+<div>
+<label class="block font-label-sm text-on-surface-variant mb-md uppercase tracking-widest">Módulos Disponibles</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<!-- Module Toggle Item -->
+<div class="flex items-center justify-between p-md bg-surface-bright rounded-lg border border-outline-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">inventory_2</span>
+<span class="font-body-md font-medium">Custodia</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Module Toggle Item -->
+<div class="flex items-center justify-between p-md bg-surface-bright rounded-lg border border-outline-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">science</span>
+<span class="font-body-md font-medium">Reactivos</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Module Toggle Item -->
+<div class="flex items-center justify-between p-md bg-surface-bright rounded-lg border border-outline-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">straighten</span>
+<span class="font-body-md font-medium">Calibración</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Module Toggle Item -->
+<div class="flex items-center justify-between p-md bg-surface-bright rounded-lg border border-outline-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">article</span>
+<span class="font-body-md font-medium">Informes</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Module Toggle Item -->
+<div class="flex items-center justify-between p-md bg-surface-bright rounded-lg border border-outline-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">handshake</span>
+<span class="font-body-md font-medium">Clientes</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Module Toggle Item -->
+<div class="flex items-center justify-between p-md bg-surface-bright rounded-lg border border-outline-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">dashboard</span>
+<span class="font-body-md font-medium">Dashboard</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div></div>
+</div>
+</div>
+<!-- Final Action Button Area -->
+<div class="mt-xl flex justify-end items-center gap-lg border-t border-outline-variant pt-lg">
+<button class="px-lg py-sm font-label-sm text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-colors">
+                            CANCELAR OPERACIÓN
+                        </button>
+<button class="flex items-center gap-sm bg-primary-container text-on-primary-container px-xl py-md rounded-lg font-headline-md shadow-md hover:opacity-90 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">send</span>
+                            Guardar Analista y Enviar Credenciales
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Contextual Floating Action (Optional if needed for focus, but suppressed based on Rules if in Details) -->
+<!-- Suppressed for focused Settings/Management screen per instructions -->
+</body></html>

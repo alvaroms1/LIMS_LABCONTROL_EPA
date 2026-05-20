@@ -1,0 +1,249 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Control-Lab EPActg - Calibration Module</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {surface: "#f9f9f9", "on-primary-fixed-variant": "#005300", "surface-container": "#eeeeee", "surface-variant": "#e2e2e2", "primary-container": "#09d308", secondary: "#09696c", error: "#ba1a1a", "surface-container-low": "#f3f3f3", "tertiary-fixed-dim": "#e6b6f1", "on-secondary-fixed-variant": "#004f52", "secondary-container": "#a0edf0", "on-error-container": "#93000a", "secondary-fixed-dim": "#87d3d6", "on-primary-fixed": "#002200", tertiary: "#775083", "on-secondary": "#ffffff", "surface-container-high": "#e8e8e8", outline: "#6c7b65", "on-error": "#ffffff", "on-secondary-container": "#136d70", "surface-tint": "#006e00", "on-tertiary": "#ffffff", "error-container": "#ffdad6", "tertiary-container": "#d5a6e0", background: "#f9f9f9", primary: "#006e00", "tertiary-fixed": "#fad7ff", "surface-container-highest": "#e2e2e2", "on-tertiary-fixed": "#2e0a3b", "inverse-surface": "#2f3131", "secondary-fixed": "#a3f0f3", "outline-variant": "#bbcbb2", "primary-fixed-dim": "#31e526", "primary-fixed": "#77ff61", "on-surface-variant": "#3c4b37", "on-primary-container": "#005400", "surface-container-lowest": "#ffffff", "on-surface": "#1a1c1c", "surface-dim": "#dadada", "on-tertiary-container": "#5f396a", "inverse-primary": "#31e526", "on-secondary-fixed": "#002021", "on-tertiary-fixed-variant": "#5e386a", "on-primary": "#ffffff", "surface-bright": "#f9f9f9", "inverse-on-surface": "#f1f1f1", "on-background": "#1a1c1c"}, borderRadius: {DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px"}, fontFamily: {headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"], "label-sm": ["Inter"], "headline-md": ["Inter"], "body-md": ["Inter"], "data-mono": ["Inter"], "display-lg": ["Inter"], "headline-lg": ["Inter"], "body-lg": ["Inter"]}, fontSize: {"label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600"}], "headline-md": ["20px", {lineHeight: "28px", fontWeight: "600"}], "body-md": ["14px", {lineHeight: "20px", fontWeight: "400"}], "data-mono": ["14px", {lineHeight: "20px", fontWeight: "500"}], "display-lg": ["36px", {lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700"}], "headline-lg": ["28px", {lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-lg": ["16px", {lineHeight: "24px", fontWeight: "400"}]}, spacing: {xl: "32px", xs: "4px", gutter: "20px", base: "4px", lg: "24px", sm: "8px", md: "16px", margin: "24px"}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab {
+            border-bottom: 3px solid #0051d5;
+            color: #0051d5;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col lg:flex-row">
+<!-- NavigationDrawer (Desktop) -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full z-40 bg-surface-container-low border-r border-outline-variant w-64">
+<div class="p-6">
+<h1 class="font-display text-lg font-bold text-primary">LIMS Control</h1>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<div class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all rounded-lg">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label text-label-sm font-semibold tracking-wider">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all rounded-lg">
+<span class="material-symbols-outlined">science</span>
+<span class="font-label text-label-sm font-semibold tracking-wider">Samples</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all rounded-lg">
+<span class="material-symbols-outlined">biotech</span>
+<span class="font-label text-label-sm font-semibold tracking-wider">Equipment</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-secondary-container bg-secondary-container rounded-lg">
+<span class="material-symbols-outlined">settings_suggest</span>
+<span class="font-label text-label-sm font-semibold tracking-wider">Calibration</span>
+</div>
+</nav>
+<div class="p-4 border-t border-outline-variant">
+<div class="flex items-center gap-3 px-2">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold text-xs">JD</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">J. Delgado</span>
+<span class="text-[10px] text-on-surface-variant">Admin Laboratorio</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="flex-1 lg:ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-30 bg-surface border-b border-outline-variant flex justify-between items-center h-16 px-6">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined lg:hidden text-primary">menu</span>
+<h2 class="font-headline text-headline-md font-semibold tracking-tight text-primary">[LabCONTROL]</h2>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline">search</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User" data-alt="A professional headshot of a laboratory technician wearing a crisp white lab coat in a clean, high-tech environment. The lighting is bright and even, conveying a sense of sterile precision and expertise. The background shows blurred laboratory equipment with a soft green and blue color palette consistent with a clinical research facility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHPeVAr85lmpBOzgpag2hXf0cMzOiWDP32-7GXTJ8OFWZurRqREsFkaHinjLInEYdf4pGzN2BtGPEhPdTJkRkR-fq0RrUm-64BPEtaWl55SUzRepyJUyBJc27lw7xEfMiWziyJSkWKwoaU3DmpiUVYu0kLag073OhpvcEPb_ChwX14YYHKiIqm-PybreXRwPsXvzIrn95NmvUWi-dW2apxl6eHAbDAmGpOBkFVuWWvzr7ueCFqvgm4NaEkTJAcsA3vo8QbjBbtN4uV">
+</div>
+</div>
+</header>
+<!-- Interactive Technical Sheet Canvas -->
+<div class="flex-1 p-4 lg:p-8 max-w-4xl mx-auto w-full">
+<!-- Mobile Tabs Navigation -->
+<div class="flex border-b border-outline-variant mb-6 bg-surface-container-lowest sticky top-16 z-20">
+<button class="flex-1 py-4 text-sm font-bold active-tab transition-all">Información del Equipo</button>
+<button class="flex-1 py-4 text-sm font-bold text-on-surface-variant hover:text-secondary transition-all">Control de Calibración</button>
+</div>
+<div class="space-y-8 pb-24 lg:pb-8">
+<!-- Section: Información del Equipo -->
+<section class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Photo Placeholder -->
+<div class="md:col-span-1">
+<div class="aspect-square bg-surface-container rounded-xl border-2 border-dashed border-outline-variant flex flex-col items-center justify-center overflow-hidden relative group">
+<img class="absolute inset-0 object-cover opacity-60" data-alt="Close-up shot of a sophisticated high-performance liquid chromatography HPLC system in a modern clinical lab. The machine features digital displays, intricate glass tubing, and metallic surfaces reflecting soft emerald green and blue ambient light. The atmosphere is clinical, professional, and technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPfmDrUlYubgfUe2wVufobS8tL4xEWgyZkcLFERyyBrTwRZubC5F5aLsgbG-XRUSfSlBrDk1ejnzYS8L_COdHxU8-Sf_SIqvRnCLP6MTjqAYbQuQp8F7Fo6K_q9PVKokV1q0TEC01W2dY_4bnUEgO_gukpYYYbS7o-KLQHHKXf9iY4gcyRKWTNAuGihl_muG--y7htTPgs0NDZWnW2dXZqw9OJOrSv3VDHEwf3En5Vje0VqOwCZYoX8EwdulJwwQK8l7ShK-Sob0Un">
+<div class="z-10 text-center p-4">
+<span class="material-symbols-outlined text-primary text-4xl mb-2">add_a_photo</span>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-xs font-bold shadow-sm hover:bg-primary-container transition-colors">SUBIR FOTO</button>
+</div>
+</div>
+</div>
+<!-- Technical Data Form -->
+<div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-outline uppercase tracking-wider">Nombre</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-secondary focus:border-secondary outline-none" type="text" value="Espectrofotómetro UV-Vis">
+</div>
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-outline uppercase tracking-wider">Marca</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-secondary focus:border-secondary outline-none" type="text" value="Agilent Technologies">
+</div>
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-outline uppercase tracking-wider">Modelo</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-secondary focus:border-secondary outline-none" type="text" value="Cary 60">
+</div>
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-outline uppercase tracking-wider">Número de Serie</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-secondary focus:border-secondary outline-none" type="text" value="MY12345678">
+</div>
+<div class="sm:col-span-2 space-y-1">
+<label class="text-[11px] font-bold text-outline uppercase tracking-wider">Código Interno (ISO 17025)</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-sm font-mono font-bold text-secondary focus:ring-2 focus:ring-secondary focus:border-secondary outline-none" type="text" value="LAB-EQ-0042-24">
+</div>
+</div>
+</div>
+<!-- Manuals Section -->
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">menu_book</span>
+                                Manuales y Documentación Técnica
+                            </h3>
+<button class="text-xs text-secondary font-bold hover:underline">Ver todos</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant flex items-center gap-3 cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-tertiary">picture_as_pdf</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold truncate">Manual_Operacion_Cary60.pdf</span>
+<span class="text-[10px] text-outline">4.2 MB • PDF</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant border-dashed flex items-center justify-center gap-2 cursor-pointer hover:bg-secondary-container hover:text-on-secondary-container transition-all">
+<span class="material-symbols-outlined text-sm">upload_file</span>
+<span class="text-xs font-bold">Adjuntar Manual</span>
+</div>
+</div>
+</div>
+</section>
+<hr class="border-outline-variant">
+<!-- Section: Control de Calibración -->
+<section class="space-y-6">
+<h3 class="text-lg font-bold text-on-surface">Estado de Calibración</h3>
+<!-- Traffic Light Dashboard -->
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-surface-container-lowest p-4 rounded-xl border-l-4 border-primary shadow-sm flex flex-col items-center text-center">
+<span class="text-2xl font-bold text-primary">12</span>
+<span class="text-[10px] font-bold text-outline uppercase mt-1">Vigentes</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border-l-4 border-yellow-500 shadow-sm flex flex-col items-center text-center">
+<span class="text-2xl font-bold text-yellow-600">02</span>
+<span class="text-[10px] font-bold text-outline uppercase mt-1">Próximas</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border-l-4 border-error shadow-sm flex flex-col items-center text-center">
+<span class="text-2xl font-bold text-error">01</span>
+<span class="text-[10px] font-bold text-outline uppercase mt-1">Vencidas</span>
+</div>
+</div>
+<!-- Calibration Form -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-outline uppercase tracking-wider">Fecha de Calibración</label>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none" type="date" value="2023-11-15">
+<span class="absolute right-3 top-2 material-symbols-outlined text-outline pointer-events-none text-lg">calendar_today</span>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-[11px] font-bold text-outline uppercase tracking-wider">Próxima Calibración</label>
+<div class="relative">
+<input class="w-full bg-primary-container/10 border border-primary/30 rounded-lg px-3 py-2 text-sm font-bold text-primary outline-none" type="date" value="2024-11-15">
+<span class="absolute right-3 top-2 material-symbols-outlined text-primary pointer-events-none text-lg">event_upcoming</span>
+</div>
+</div>
+<div class="sm:col-span-2 space-y-1">
+<label class="text-[11px] font-bold text-outline uppercase tracking-wider">Entidad Calibradora (ISO 17025)</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-sm outline-none">
+<option>Laboratorio Metrológico ONAC - Cert. 22-MET-04</option>
+<option>Intertek Colombia S.A.</option>
+<option>SGS Laboratory Services</option>
+</select>
+</div>
+<div class="sm:col-span-2">
+<button class="w-full bg-secondary-container text-on-secondary-container py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-2 hover:bg-secondary transition-all">
+<span class="material-symbols-outlined">verified_user</span>
+                                Anexar Certificado de Calibración (PDF)
+                            </button>
+</div>
+</div>
+<!-- Operational State Selector -->
+<div class="space-y-3">
+<label class="text-xs font-bold text-outline uppercase tracking-wider">Estado Operacional Actual</label>
+<div class="grid grid-cols-3 bg-surface-container p-1 rounded-xl gap-1">
+<button class="py-2.5 rounded-lg bg-primary text-on-primary text-xs font-bold shadow-sm">Operativo</button>
+<button class="py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-variant text-xs font-bold transition-all">Mantenimiento</button>
+<button class="py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-variant text-xs font-bold transition-all">Fuera de Servicio</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface border-t border-outline-variant pb-safe lg:hidden">
+<div class="flex-1 py-2 flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label text-[10px] uppercase font-bold">Home</span>
+</div>
+<div class="flex-1 py-2 flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant">
+<span class="material-symbols-outlined">experiment</span>
+<span class="font-label text-[10px] uppercase font-bold">Tests</span>
+</div>
+<div class="flex-1 py-2 flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 mx-2">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="font-label text-[10px] uppercase font-bold">Scan</span>
+</div>
+<div class="flex-1 py-2 flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-6 w-2 h-2 bg-error rounded-full"></span>
+<span class="font-label text-[10px] uppercase font-bold">Alerts</span>
+</div>
+</nav>
+</main>
+
+
+</body></html>

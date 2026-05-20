@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Solicitud de Uso de Reactivo - Control-Lab EPActg</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#68dba9",
+                        "on-surface-variant": "#3d4a42",
+                        "on-tertiary-container": "#fffbff",
+                        "on-background": "#171d19",
+                        "inverse-on-surface": "#ecf2ec",
+                        "outline-variant": "#bccac0",
+                        "on-primary-container": "#f5fff7",
+                        "surface-container-high": "#e4eae4",
+                        "primary": "#006948",
+                        "surface-container-highest": "#dee4de",
+                        "secondary": "#0051d5",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-secondary-container": "#fefcff",
+                        "on-tertiary-fixed-variant": "#7f2928",
+                        "secondary-fixed": "#dbe1ff",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#dee4de",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-primary-fixed": "#002114",
+                        "primary-fixed": "#85f8c4",
+                        "on-secondary-fixed": "#00174b",
+                        "surface": "#f5fbf5",
+                        "tertiary": "#9b3e3b",
+                        "secondary-container": "#316bf3",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#005137",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "error": "#ba1a1a",
+                        "primary-container": "#00855d",
+                        "outline": "#6d7a72",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#68dba9",
+                        "surface-container-low": "#eff5ef",
+                        "surface-dim": "#d5dcd6",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb3ae",
+                        "surface-tint": "#006c4a",
+                        "inverse-surface": "#2c322e",
+                        "background": "#f5fbf5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#410004",
+                        "on-surface": "#171d19",
+                        "surface-bright": "#f5fbf5",
+                        "tertiary-container": "#ba5551",
+                        "surface-container": "#e9efe9",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "display": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="flex items-center bg-surface border-b border-outline-variant px-6 h-16 justify-between sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<div class="text-on-surface flex size-10 items-center justify-center cursor-pointer hover:bg-surface-container rounded-lg" data-icon="menu" data-size="24px">
+<span class="material-symbols-outlined">menu</span>
+</div>
+<h1 class="text-on-surface text-xl font-bold tracking-tight">Control-Lab EPActg</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex flex-col items-end mr-2">
+<span class="text-sm font-semibold text-on-surface">Admin Laboratorio</span>
+<span class="text-xs text-on-surface-variant">Sede Central</span>
+</div>
+<button class="flex size-10 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<div class="flex flex-1">
+<!-- NavigationDrawer (Sidebar) -->
+<aside class="hidden lg:flex w-64 flex-col bg-surface border-r border-outline-variant p-4 gap-2">
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container text-on-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container text-on-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined">science</span>
+<span class="font-medium">Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary-container text-on-primary-container shadow-sm transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-medium">Solicitudes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container text-on-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="font-medium">Muestreos</span>
+</a>
+<div class="my-4 border-t border-outline-variant opacity-50"></div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container text-on-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">Configuración</span>
+</a>
+</nav>
+<!-- Decorative Card in Sidebar -->
+<div class="mt-auto p-4 bg-surface-container-low rounded-xl border border-outline-variant">
+<div class="w-full h-24 mb-3 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A macro photograph of clean laboratory glassware and test tubes reflecting soft green and blue clinical lights. The setting is a sterile, high-tech environmental laboratory with a professional and reliable atmosphere. The lighting is bright and modern, emphasizing the clinical precision of the facility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCk6yAVvh1w5-QdgfgbDwVykhTeGBQNpbYGfzImLUlGyjNU2bCC6TMDDlDNj4roNHh-5QdoWTLQpbEL0IvoGl2DQXxsvWv7aawYZBpzHU_s0FbyvmZfRXiu8NBLmAAtJHwlaWfugY-GzonXt2yh5hf-PNg00PNVcGcLl9us0N_8XXly9bNBNRLYAyPSFznC3r_-otoxeQSqKZqnkzofyZ0GsaZDfiyZSKC-R9umOzfe9S_tUUv_rPY3yjXG9d3E7hAeOYJWdu_Qa1Wc"/>
+</div>
+<p class="text-xs font-bold text-primary uppercase tracking-wider mb-1">Estado del Sistema</p>
+<p class="text-xs text-on-surface-variant">Todos los módulos operativos. Próxima calibración: 24h.</p>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-6 md:p-10 max-w-7xl mx-auto w-full">
+<header class="mb-8">
+<h2 class="text-3xl font-bold text-on-surface tracking-tight">Solicitud de Uso de Reactivo</h2>
+<p class="text-on-surface-variant mt-2">Registre la salida de insumos químicos para análisis técnicos.</p>
+</header>
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+<!-- Form Card -->
+<div class="xl:col-span-2">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="p-6 border-b border-outline-variant bg-surface-container-low">
+<h3 class="font-semibold text-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">assignment_add</span>
+                                Formulario de Nueva Solicitud
+                            </h3>
+</div>
+<div class="p-8">
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Analista Solicitante -->
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface-variant flex items-center gap-1">
+                                            Analista Solicitante
+                                        </label>
+<select class="w-full bg-surface border-outline-variant rounded-lg py-2.5 px-4 focus:ring-2 focus:ring-secondary focus:border-secondary transition-all">
+<option disabled="" selected="">Seleccione un analista</option>
+<option>Ing. Carlos Méndez</option>
+<option>Lic. Ana Sofía Ruiz</option>
+<option>Dr. Roberto Wagner</option>
+<option>MSc. Elena García</option>
+</select>
+</div>
+<!-- Buscar Reactivo -->
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface-variant">Buscar Reactivo</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+<input class="w-full bg-surface border-outline-variant rounded-lg py-2.5 pl-10 pr-4 focus:ring-2 focus:ring-secondary focus:border-secondary transition-all" placeholder="Escriba código o nombre..." type="text"/>
+</div>
+</div>
+<!-- Reactivo Seleccionado -->
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface-variant">Reactivo Seleccionado</label>
+<select class="w-full bg-surface border-outline-variant rounded-lg py-2.5 px-4 focus:ring-2 focus:ring-secondary focus:border-secondary transition-all">
+<option disabled="" selected="">Seleccione el reactivo</option>
+<option>R-102 - Ácido Sulfúrico 98%</option>
+<option>R-205 - Dicromato de Potasio</option>
+<option>R-089 - Hidróxido de Sodio 1N</option>
+<option>R-441 - Fenolftaleína</option>
+</select>
+</div>
+<!-- Tipo de Muestra -->
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface-variant">Tipo de Muestra / Monitoreo</label>
+<select class="w-full bg-surface border-outline-variant rounded-lg py-2.5 px-4 focus:ring-2 focus:ring-secondary focus:border-secondary transition-all">
+<option disabled="" selected="">Seleccione origen</option>
+<option>Agua Residual (PTAR)</option>
+<option>Suelo / Sedimento</option>
+<option>Agua Potable</option>
+<option>Emisiones Atmosféricas</option>
+</select>
+</div>
+<!-- Análisis a realizar -->
+<div class="md:col-span-2 space-y-2">
+<label class="text-sm font-semibold text-on-surface-variant">Análisis / Ensayo a realizar</label>
+<input class="w-full bg-surface border-outline-variant rounded-lg py-2.5 px-4 focus:ring-2 focus:ring-secondary focus:border-secondary transition-all" placeholder="Ej: Determinación de DBO5, DQO por reflujo cerrado..." type="text"/>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full bg-secondary hover:bg-on-secondary-fixed-variant text-white font-bold py-4 rounded-xl flex items-center justify-center gap-3 shadow-lg shadow-secondary/20 transition-all active:scale-[0.98]" type="submit">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+                                        Enviar Solicitud de Reactivo
+                                    </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Right Side Information -->
+<div class="space-y-8">
+<div class="bg-primary-container text-on-primary-container p-6 rounded-xl shadow-sm">
+<div class="flex items-start justify-between mb-4">
+<span class="material-symbols-outlined text-3xl">info</span>
+<span class="bg-on-primary-container/10 px-2 py-1 rounded text-xs font-bold uppercase tracking-widest">Aviso</span>
+</div>
+<h4 class="font-bold text-lg mb-2">Protocolo de Seguridad</h4>
+<p class="text-sm opacity-90 leading-relaxed">
+                            Recuerde que el uso de reactivos corrosivos o volátiles requiere el uso obligatorio de campana de extracción y EPP completo según la hoja MSDS.
+                        </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<img class="w-full h-40 object-cover" data-alt="Close-up of a scientist in a white lab coat using a digital pipette to dispense liquid into a vial. The background shows a clean, organized laboratory bench with professional equipment. The lighting is soft and natural, creating a serene and professional atmosphere that reflects the high standards of environmental analysis." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ5pXTMYbOYhgr8NW3GHyLEnn_OUJFV18aY3dP1u2oidvlBsmCmLjLxHGi-t1yEaftnpP2IEyn9Mk4Gp1wkImeXX512qt83TaQ6lJoQGOKnJzQXBy7-rgF9h0Qz7yBL_Zq2bc_TnOgIuaU44rpcd5j-FUQ2S1RHOX_CY996_hKiquM5bwRxkKpLhbYvrh3VEJCpgGnFXYtqoiZ8v_gFyFAOW81KPcWpQUK8E14hdBrNEd62m8oZpIZr6yPf9YyHOftjfomjnmMOjXM"/>
+<div class="p-6">
+<h4 class="font-bold text-on-surface mb-2">Guía de Diluciones</h4>
+<p class="text-sm text-on-surface-variant mb-4">Consulte las tablas estandarizadas para preparación de soluciones patrón antes de solicitar el reactivo puro.</p>
+<a class="text-secondary text-sm font-bold flex items-center gap-1 hover:underline" href="#">
+                                Ver documentación <span class="material-symbols-outlined text-xs">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- History Table -->
+<section class="mt-12">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history</span>
+                        Historial de Solicitudes de Hoy
+                    </h3>
+<button class="text-sm font-semibold text-secondary hover:bg-secondary-container/20 px-3 py-1.5 rounded-lg transition-colors">Ver reporte completo</button>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest">Analista</th>
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest">Reactivo</th>
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest">Ensayo</th>
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest">Hora</th>
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest">Estado</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed text-xs font-bold">CM</div>
+<span class="font-medium text-on-surface">Carlos Méndez</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Ácido Sulfúrico 98%</span>
+<span class="text-xs text-on-surface-variant font-mono">ID: R-102</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Determinación de DQO</td>
+<td class="px-6 py-4 text-sm font-mono text-on-surface-variant">08:45 AM</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">
+<span class="size-1.5 rounded-full bg-primary"></span> Entregado
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed text-xs font-bold">AR</div>
+<span class="font-medium text-on-surface">Ana Sofía Ruiz</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Hidróxido de Sodio 1N</span>
+<span class="text-xs text-on-surface-variant font-mono">ID: R-089</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Acidez Total</td>
+<td class="px-6 py-4 text-sm font-mono text-on-surface-variant">10:20 AM</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">
+<span class="size-1.5 rounded-full bg-primary"></span> Entregado
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed text-xs font-bold">EG</div>
+<span class="font-medium text-on-surface">Elena García</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Fenolftaleína</span>
+<span class="text-xs text-on-surface-variant font-mono">ID: R-441</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Titulación Volumétrica</td>
+<td class="px-6 py-4 text-sm font-mono text-on-surface-variant">11:15 AM</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary/10 text-secondary text-xs font-bold animate-pulse">
+<span class="size-1.5 rounded-full bg-secondary"></span> En Proceso
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Mobile Bottom Navigation (Simulated from Shared Logic for consistency) -->
+<div class="lg:hidden fixed bottom-0 left-0 right-0 border-t border-outline-variant bg-surface px-4 pb-3 pt-2 flex gap-2 z-50">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined">home</span>
+<p class="text-[10px] font-medium leading-none">Inicio</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<p class="text-[10px] font-medium leading-none">Inventario</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-on-surface bg-surface-container rounded-lg py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">note_add</span>
+<p class="text-[10px] font-medium leading-none">Solicitud</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<p class="text-[10px] font-medium leading-none">Perfil</p>
+</a>
+</div>
+</body></html>
