@@ -1,0 +1,3 @@
+ALTER TABLE public.equipos 
+ADD COLUMN IF NOT EXISTS marca TEXT,
+ADD COLUMN IF NOT EXISTS equipo_matrix TEXT;
