@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Creador y Editor de Documentos SGC - Control Lab EPA CTG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e8e8e8",
+                        "surface-container": "#eeeeee",
+                        "surface-container-low": "#f3f3f3",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#5f396a",
+                        "on-secondary-container": "#136d70",
+                        "primary-container": "#09d308",
+                        "on-tertiary-fixed": "#2e0a3b",
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface-variant": "#e2e2e2",
+                        "secondary": "#09696c",
+                        "on-primary-container": "#005400",
+                        "on-secondary-fixed": "#002021",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#006e00",
+                        "outline": "#6c7b65",
+                        "primary-fixed-dim": "#31e526",
+                        "surface-bright": "#f9f9f9",
+                        "secondary-fixed": "#a3f0f3",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#fad7ff",
+                        "primary-fixed": "#77ff61",
+                        "surface-container-highest": "#e2e2e2",
+                        "secondary-fixed-dim": "#87d3d6",
+                        "primary": "#006e00",
+                        "on-surface": "#1a1c1c",
+                        "inverse-primary": "#31e526",
+                        "outline-variant": "#bbcbb2",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#d5a6e0",
+                        "on-primary-fixed-variant": "#005300",
+                        "surface": "#f9f9f9",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#e6b6f1",
+                        "on-tertiary-fixed-variant": "#5e386a",
+                        "on-primary-fixed": "#002200",
+                        "on-secondary-fixed-variant": "#004f52",
+                        "background": "#f9f9f9",
+                        "surface-dim": "#dadada",
+                        "tertiary": "#775083",
+                        "secondary-container": "#a0edf0",
+                        "on-surface-variant": "#3c4b37",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2f3131",
+                        "on-primary": "#ffffff",
+                        "on-background": "#1a1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "20px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "margin": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-md text-primary font-headline-md text-headline-md docked full-width top-0 sticky z-50 border-b border-outline-variant/30 flex justify-between items-center px-lg py-md w-full max-w-full">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-headline-lg">science</span>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">LIMS Quality Suite</h1>
+</div>
+<div class="flex items-center gap-md">
+<nav class="hidden md:flex gap-lg mr-lg">
+<a class="text-on-surface-variant font-medium hover:bg-primary-container/10 transition-colors px-sm py-xs rounded-base" href="#">Tablero</a>
+<a class="text-primary font-bold border-b-2 border-primary px-sm py-xs" href="#">Documentos</a>
+<a class="text-on-surface-variant font-medium hover:bg-primary-container/10 transition-colors px-sm py-xs rounded-base" href="#">Auditoría</a>
+</nav>
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border-2 border-primary/20">
+<img alt="Lab Manager Profile" data-alt="A professional portrait of a laboratory manager wearing a white clinical coat and safety glasses, set against a blurred background of a modern, high-tech research facility with glowing green sensor displays. The lighting is crisp and bright, reflecting a high-performance clinical environment with pristine white surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABkCixJOmmzelN3nBES-XaUWVxXzvp9Le2C0z74z6j5LbRFyRk_KMfQiA1PcGDXgDJ5S_fsZIsBZNsTMDyIvA9SzW9Z_UchegeTsK8HkglG_gPHa2oQUoWshU5NJrjd-tyXmQQounltPzXwJdFJyHK39ZzzHekCXfRjqzzMMjc4aal-Xvl-Yw4gMbAw2T59fM2-x3gf_6D-THsSiSvwue90bUjMHynxlSCZ8OBFGlbm7IpA1STRrfjbbunS1FZH_IAg0tFXb8bREsD"/>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin mt-xl">
+<!-- Banner de Seguridad -->
+<div class="w-full bg-error-container text-on-error-container p-md rounded-lg flex items-center gap-md mb-xl border border-error/20 shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">gpp_maybe</span>
+<span class="font-headline-md text-headline-md">Acceso Restringido - Perfil Coordinador de Calidad</span>
+</div>
+<div class="grid grid-cols-12 gap-xl">
+<!-- Tarjeta de Metadatos (Bento Grid Style) -->
+<section class="col-span-12 lg:col-span-4 space-y-lg">
+<div class="glass-card p-lg rounded-lg shadow-sm border border-outline-variant/30">
+<h2 class="text-primary font-headline-md text-headline-md mb-lg flex items-center gap-xs">
+<span class="material-symbols-outlined">info</span>
+                        Metadatos del Documento
+                    </h2>
+<div class="space-y-md">
+<div>
+<label class="block text-label-sm font-semibold mb-xs text-on-surface-variant">TIPO DE DOCUMENTO</label>
+<select class="w-full bg-white border border-outline-variant rounded-md p-sm focus:ring-2 focus:ring-secondary-container focus:border-secondary outline-none transition-all">
+<option>Procedimiento Operativo (SOP)</option>
+<option>Instructivo Técnico</option>
+<option>Protocolo de Validación</option>
+<option>Formato de Registro</option>
+</select>
+</div>
+<div>
+<label class="block text-label-sm font-semibold mb-xs text-on-surface-variant">TÍTULO DEL DOCUMENTO</label>
+<input class="w-full bg-white border border-outline-variant rounded-md p-sm focus:ring-2 focus:ring-secondary-container focus:border-secondary outline-none transition-all" type="text" value="Análisis de DQO por Reflujo Cerrado"/>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div>
+<label class="block text-label-sm font-semibold mb-xs text-on-surface-variant">CÓDIGO</label>
+<input class="w-full bg-white border border-outline-variant rounded-md p-sm font-data-mono" type="text" value="MET-042-CTG"/>
+</div>
+<div>
+<label class="block text-label-sm font-semibold mb-xs text-on-surface-variant">VERSIÓN</label>
+<input class="w-full bg-white border border-outline-variant rounded-md p-sm font-data-mono" type="text" value="005"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Flujo de Aprobación -->
+<div class="glass-card p-lg rounded-lg shadow-sm border border-outline-variant/30">
+<h2 class="text-primary font-headline-md text-headline-md mb-lg flex items-center gap-xs">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+                        Flujo de Aprobación ISO 17025
+                    </h2>
+<div class="space-y-md">
+<div class="flex items-center justify-between p-sm bg-surface-container-low rounded-md border border-outline-variant/20">
+<div>
+<p class="text-label-sm font-bold text-on-surface">Elaborado por</p>
+<p class="text-body-md text-on-surface-variant">Analista Senior L. Mora</p>
+</div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-sm bg-white border border-outline-variant rounded-md">
+<div class="w-full">
+<label class="text-label-sm font-bold text-on-surface">Revisado por</label>
+<select class="w-full bg-transparent border-none p-0 focus:ring-0 text-body-md text-on-surface-variant">
+<option>Seleccionar Revisor...</option>
+<option selected="">Ing. Calidad Cartagena</option>
+</select>
+</div>
+</div>
+<div class="flex items-center justify-between p-sm bg-white border border-outline-variant rounded-md opacity-60">
+<div class="w-full">
+<label class="text-label-sm font-bold text-on-surface">Aprobado por</label>
+<p class="text-body-md italic text-on-surface-variant">Pendiente de Revisión</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Editor Estructurado -->
+<section class="col-span-12 lg:col-span-8">
+<div class="bg-white rounded-lg shadow-lg border border-outline-variant/40 overflow-hidden flex flex-col h-full min-h-[800px]">
+<!-- Toolbar WYSIWYG -->
+<div class="bg-surface-container-low p-sm border-b border-outline-variant/30 flex flex-wrap gap-sm items-center">
+<button class="p-xs hover:bg-secondary-container/20 rounded transition-colors" title="Insertar Logo EPA">
+<span class="material-symbols-outlined text-secondary">image_aspect_ratio</span>
+</button>
+<button class="p-xs hover:bg-secondary-container/20 rounded transition-colors" title="Subir Fotografía">
+<span class="material-symbols-outlined text-secondary">add_a_photo</span>
+</button>
+<button class="p-xs hover:bg-secondary-container/20 rounded transition-colors" title="Insertar Tabla">
+<span class="material-symbols-outlined text-secondary">grid_on</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-xs"></div>
+<button class="p-xs hover:bg-secondary-container/20 rounded font-bold">B</button>
+<button class="p-xs hover:bg-secondary-container/20 rounded italic">I</button>
+<button class="p-xs hover:bg-secondary-container/20 rounded underline">U</button>
+<div class="h-6 w-px bg-outline-variant mx-xs"></div>
+<button class="p-xs hover:bg-secondary-container/20 rounded" title="Listas">
+<span class="material-symbols-outlined text-on-surface-variant">format_list_bulleted</span>
+</button>
+</div>
+<!-- Editor Content -->
+<div class="flex-1 p-xl space-y-xl overflow-y-auto max-h-[1200px]">
+<!-- Header del Documento -->
+<div class="grid grid-cols-3 border border-on-surface">
+<div class="col-span-1 p-md border-r border-on-surface flex items-center justify-center">
+<img alt="EPA Cartagena Logo" class="h-16" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU1XbvG2_oc0SRwv7Hqy-DyHTzLxmZSoSlHCM2BoE2DT_4GeH8gDIkPE91q7ZRPFLQNsZUsm3KHu3UerrGPa55ZWqTiUJQzO2So3XujaCu-T5wuEUqh76p86uohyrjjbi_SAS595nuictaVLoxAqkCjns4POafCoo3sKH9GVkDS0lBjGZqm2Qc-ptEwEvVFlvrxeRSsXVDpRKxWcUQ-tsV0ZvGfFNk_ZL4U5VRMHBkoSNBwc0jMGCtZC_HejbFDvpHhnA_EzU2ei96"/>
+</div>
+<div class="col-span-1 p-md border-r border-on-surface flex items-center justify-center text-center font-bold">
+                                SISTEMA DE GESTIÓN DE CALIDAD<br/>CONTROL LAB EPA CTG
+                            </div>
+<div class="col-span-1 p-md flex flex-col justify-center text-xs space-y-1">
+<p><strong>Código:</strong> MET-042-CTG</p>
+<p><strong>Versión:</strong> 005</p>
+<p><strong>Página:</strong> 1 de 12</p>
+</div>
+</div>
+<!-- Secciones Predefinidas -->
+<div class="space-y-lg">
+<section>
+<h3 class="bg-secondary-container text-on-secondary-container px-md py-xs font-bold mb-md uppercase tracking-wide rounded-sm">1. Objetivo y Alcance</h3>
+<div class="min-h-[100px] border-b border-dashed border-outline-variant/50 p-sm focus:bg-primary-container/5 outline-none" contenteditable="true">
+                                    Este procedimiento establece la metodología para la determinación de la Demanda Química de Oxígeno (DQO) en aguas residuales y superficiales, cubriendo un rango de 20 mg/L a 1500 mg/L...
+                                </div>
+</section>
+<section>
+<h3 class="bg-secondary-container text-on-secondary-container px-md py-xs font-bold mb-md uppercase tracking-wide rounded-sm">2. Materiales y Reactivos</h3>
+<div class="min-h-[100px] border-b border-dashed border-outline-variant/50 p-sm focus:bg-primary-container/5 outline-none" contenteditable="true">
+<ul class="list-disc ml-lg">
+<li>Espectrofotómetro de rango visible.</li>
+<li>Termorreactor con control de temperatura a 150°C.</li>
+<li>Viales de digestión prellenados (Rango Alto/Bajo).</li>
+<li>Agua Grado Reagent Tipo I.</li>
+</ul>
+</div>
+</section>
+<section>
+<h3 class="bg-secondary-container text-on-secondary-container px-md py-xs font-bold mb-md uppercase tracking-wide rounded-sm">3. Interferencias</h3>
+<div class="min-h-[100px] border-b border-dashed border-outline-variant/50 p-sm focus:bg-primary-container/5 outline-none" contenteditable="true">
+                                    Los cloruros son la interferencia principal. La concentración máxima de cloruros permitida es de 2000 mg/L utilizando viales con sulfato de mercurio...
+                                </div>
+</section>
+<section>
+<h3 class="bg-secondary-container text-on-secondary-container px-md py-xs font-bold mb-md uppercase tracking-wide rounded-sm">4. Procedimiento Paso a Paso</h3>
+<div class="min-h-[100px] border-b border-dashed border-outline-variant/50 p-sm focus:bg-primary-container/5 outline-none" contenteditable="true">
+<p class="mb-sm">4.1 Encender el termorreactor y precalentar a 150°C ± 2°C.</p>
+<p class="mb-sm">4.2 Homogeneizar la muestra vigorosamente antes de tomar la alícuota.</p>
+<p class="mb-sm">4.3 Transferir 2.0 mL de muestra al vial de digestión...</p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Buttons & Bottom Navigation -->
+<div class="fixed bottom-0 left-0 right-0 z-40 p-lg pointer-events-none">
+<div class="max-w-7xl mx-auto flex justify-end pointer-events-auto">
+<div class="flex gap-md bg-white/90 backdrop-blur-xl p-md rounded-lg shadow-2xl border border-primary/20">
+<button class="px-lg py-sm rounded-full bg-surface-variant text-on-surface-variant font-bold hover:bg-surface-dim transition-all">
+                    Cancelar
+                </button>
+<button class="px-lg py-sm rounded-full bg-secondary text-white font-bold flex items-center gap-xs hover:scale-105 transition-all shadow-md">
+<span class="material-symbols-outlined">save</span>
+                    Guardar Nueva Versión
+                </button>
+<button class="px-lg py-sm rounded-full bg-primary text-white font-bold flex items-center gap-xs hover:scale-105 transition-all shadow-md">
+<span class="material-symbols-outlined">publish</span>
+                    Publicar Oficialmente
+                </button>
+</div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-lg left-1/2 -translate-x-1/2 z-50 flex justify-around items-center p-sm gap-md bg-surface-container-lowest/70 dark:bg-surface-container-highest/70 backdrop-blur-xl w-[90%] max-w-3xl rounded-lg border border-white/20 shadow-lg md:hidden">
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-base py-xs scale-95 transition-all duration-100">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-label-sm text-label-sm">Editar</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-base py-xs hover:scale-105 transition-transform duration-200">
+<span class="material-symbols-outlined">visibility</span>
+<span class="font-label-sm text-label-sm">Revisar</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-base py-xs hover:scale-105 transition-transform duration-200">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-label-sm text-label-sm">Aprobar</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-base py-xs hover:scale-105 transition-transform duration-200">
+<span class="material-symbols-outlined">ios_share</span>
+<span class="font-label-sm text-label-sm">Compartir</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-base py-xs hover:scale-105 transition-transform duration-200">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-sm text-label-sm">Historial</span>
+</button>
+</nav>
+</body></html>
