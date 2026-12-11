@@ -33,30 +33,34 @@ import {
 } from './actions'
 import LimsCrudModule from '@/components/LimsCrudModule'
 
-type TipoFiltro = 'todos' | 'reactivo' | 'solucion_stock' | 'solucion_estandar' | 'consumible' | 'epp' | 'vidreria'
+type TipoFiltro = 'todos' | 'reactivo' | 'solucion_stock' | 'solucion_estandar' | 'consumible' | 'epp' | 'vidreria' | 'instrumento' | 'esterilizacion'
 type DetailTab = 'info' | 'kardex' | 'receta' | 'foto'
 
 const TIPO_LABELS: Record<string, string> = {
-  reactivo: 'Reactivo',
-  solucion_stock: 'Solución Stock',
-  solucion_estandar: 'Solución Estándar',
-  consumible: 'Consumible',
+  reactivo: 'Reactivo (REA)',
+  solucion_stock: 'Solución Stock (SOL)',
+  solucion_estandar: 'Solución Estándar (SOL)',
+  consumible: 'Consumible (CNS)',
   epp: 'EPP',
-  vidreria: 'Vidriería',
+  vidreria: 'Vidriería (VID)',
+  instrumento: 'Instrumento (INS)',
+  esterilizacion: 'Esterilización (EST)',
   otro: 'Otro'
 }
 
 const FILTROS: { key: TipoFiltro; label: string; icon: string }[] = [
   { key: 'todos', label: 'Todos', icon: 'apps' },
-  { key: 'reactivo', label: 'Reactivo', icon: 'science' },
-  { key: 'solucion_stock', label: 'Solución Stock', icon: 'water_drop' },
-  { key: 'solucion_estandar', label: 'Solución Estándar', icon: 'biotech' },
-  { key: 'consumible', label: 'Consumible', icon: 'inventory_2' },
+  { key: 'reactivo', label: 'Reactivo (REA)', icon: 'science' },
+  { key: 'solucion_stock', label: 'Solución Stock (SOL)', icon: 'water_drop' },
+  { key: 'solucion_estandar', label: 'Solución Estándar (SOL)', icon: 'biotech' },
+  { key: 'consumible', label: 'Consumible (CNS)', icon: 'inventory_2' },
   { key: 'epp', label: 'EPP', icon: 'health_and_safety' },
-  { key: 'vidreria', label: 'Vidriería', icon: 'local_bar' },
+  { key: 'vidreria', label: 'Vidriería (VID)', icon: 'local_bar' },
+  { key: 'instrumento', label: 'Instrumento (INS)', icon: 'straighten' },
+  { key: 'esterilizacion', label: 'Esterilización (EST)', icon: 'heat_pump' },
 ]
 
-const UNIDADES = ['g', 'mg', 'kg', 'mL', 'L', 'µL', 'unidades']
+const UNIDADES = ['g', 'mg', 'kg', 'mL', 'L', 'µL', 'unidades', 'amp.', 'und.', 'tubos', 'bolsas', 'proceso']
 
 export default function InventarioPage() {
   // Data
@@ -810,6 +814,8 @@ export default function InventarioPage() {
       case 'consumible': return 'inventory_2'
       case 'epp': return 'health_and_safety'
       case 'vidreria': return 'local_bar'
+      case 'instrumento': return 'straighten'
+      case 'esterilizacion': return 'heat_pump'
       default: return 'category'
     }
   }
@@ -1143,6 +1149,12 @@ export default function InventarioPage() {
                 {/* ========== KARDEX TAB ========== */}
                 {activeTab === 'kardex' && (
                   <div className="space-y-4 animate-fade-in">
+                    {selectedItem.tipo === 'esterilizacion' ? (
+                      <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-900">
+                        <p className="font-bold">Proceso de Esterilización (LOTE-EST-MMYY-XXX)</p>
+                        <p className="mt-1">Los lotes de esterilización representan ciclos de autoclave para implementos reutilizables y no generan movimientos de descuento en Kardex.</p>
+                      </div>
+                    ) : (
                     <div className="flex gap-2">
                       <button
                         onClick={() => handleAbrirKardexModal()}
@@ -1152,6 +1164,7 @@ export default function InventarioPage() {
                         Solicitar Salida de ITEM
                       </button>
                     </div>
+                    )}
 
                     {kardexLoading ? (
                       <p className="text-center text-on-surface-variant py-6">Cargando movimientos...</p>
@@ -1813,14 +1826,27 @@ export default function InventarioPage() {
                   <input type="text" value={formNombre} onChange={e => setFormNombre(e.target.value)} required className="w-full bg-white border border-outline-variant rounded-xl px-4 py-2.5 text-sm outline-none focus:border-primary" placeholder="Ej. Ácido Clorhídrico" />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs uppercase font-bold text-on-surface-variant">Tipo</label>
-                  <select value={formTipo} onChange={e => setFormTipo(e.target.value)} className="w-full bg-white border border-outline-variant rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary">
-                    <option value="reactivo">Reactivo</option>
-                    <option value="solucion_stock">Solución Stock</option>
-                    <option value="solucion_estandar">Solución Estándar</option>
-                    <option value="consumible">Consumible</option>
-                    <option value="epp">EPP</option>
-                    <option value="vidreria">Vidriería</option>
+                  <label className="text-xs uppercase font-bold text-on-surface-variant">Tipo (Genera LOTE-SIGLA-MMYY-XXX)</label>
+                  <select
+                    value={formTipo}
+                    onChange={e => {
+                      const nextTipo = e.target.value
+                      setFormTipo(nextTipo)
+                      if (nextTipo === 'esterilizacion') {
+                        setFormUnidad('proceso')
+                        setFormCantidad(0)
+                      }
+                    }}
+                    className="w-full bg-white border border-outline-variant rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary"
+                  >
+                    <option value="reactivo">Reactivo (REA)</option>
+                    <option value="solucion_stock">Solución Stock (SOL)</option>
+                    <option value="solucion_estandar">Solución Estándar (SOL)</option>
+                    <option value="consumible">Consumible (CNS)</option>
+                    <option value="epp">EPP (EPP)</option>
+                    <option value="vidreria">Vidriería (VID)</option>
+                    <option value="instrumento">Instrumento (INS)</option>
+                    <option value="esterilizacion">Esterilización de Implementos (EST — Sin Kardex)</option>
                     <option value="otro">Otro</option>
                   </select>
                 </div>

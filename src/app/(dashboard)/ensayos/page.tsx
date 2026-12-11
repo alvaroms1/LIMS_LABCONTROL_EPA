@@ -379,7 +379,8 @@ function EnsayosContent() {
 
       const res = await guardarAsignacionEnsayos(targetMuestra.id, nuevasMetricas, 'en_analisis')
       if (res.success) {
-        setSuccessMsg(`Ensayos asignados correctamente para ${targetMuestra.codigo_interno}.`)
+        const fisSuffix = (res as any).codigoAnalisisFis ? ` (${(res as any).codigoAnalisisFis})` : ''
+        setSuccessMsg(`Ensayos asignados correctamente para ${targetMuestra.codigo_interno}${fisSuffix}.`)
         setAsignarModalOpen(false)
         setTargetMuestra(null)
         await cargarDatos()
@@ -464,7 +465,8 @@ function EnsayosContent() {
         id_monitoreo: muestra.id_monitoreo || null
       })
       if (res.success) {
-        setSuccessMsg(`Resultados guardados y actualizados para ${muestra.codigo_interno}.`)
+        const fisSuffix = (res as any).codigoAnalisisFis ? ` (${(res as any).codigoAnalisisFis})` : ''
+        setSuccessMsg(`Resultados guardados y actualizados para ${muestra.codigo_interno}${fisSuffix}.`)
         await cargarDatos()
       } else {
         setErrorMsg('Error al guardar resultados: ' + res.error)
@@ -746,7 +748,7 @@ function EnsayosContent() {
               onFocus={() => setDropdownMonitoreoOpen(true)}
               style={{ paddingLeft: '3.5rem' }}
               className="w-full bg-surface-container border border-outline-variant rounded-xl pr-4 py-3.5 text-body-lg outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-bold text-primary"
-              placeholder="Escribe para buscar monitoreo (ej: MONIT-0526-0001)..."
+              placeholder="Escribe para buscar monitoreo (ej: MON-1226-001)..."
             />
           </div>
 
@@ -953,8 +955,10 @@ function EnsayosContent() {
                   </div>
                   <button
                     onClick={() => {
-                      setAsignarModalOpen(false)
-                      setTargetMuestra(null)
+                      if (window.confirm('¿Estás seguro de que deseas cancelar la asignación? Se perderán los cambios no guardados.')) {
+                        setAsignarModalOpen(false)
+                        setTargetMuestra(null)
+                      }
                     }}
                     className="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer focus:outline-none"
                   >
@@ -1144,7 +1148,7 @@ function EnsayosContent() {
                     {/* Encabezado de la Muestra */}
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-outline-variant/30 pb-4 gap-4">
                       <div>
-                        <div className="flex items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-3">
                           <h4 className="text-title-lg font-bold">
                             {muestra.estado === 'rechazada' ? (
                               <span className="text-red-600 font-mono">[SIN CÓDIGO ASIGNADO]</span>
@@ -1152,6 +1156,11 @@ function EnsayosContent() {
                               <span className="text-secondary">{muestra.codigo_interno}</span>
                             )}
                           </h4>
+                          {typeof metricas?._codigo_analisis_fis === 'string' && metricas._codigo_analisis_fis && (
+                            <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">
+                              {metricas._codigo_analisis_fis}
+                            </span>
+                          )}
                           <span className="text-body-sm text-on-surface-variant font-medium">
                             • {muestra.nombre_muestra || 'Sin Nombre'}
                           </span>

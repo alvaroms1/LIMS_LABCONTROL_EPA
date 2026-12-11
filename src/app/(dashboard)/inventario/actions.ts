@@ -4,6 +4,13 @@ import { createClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
 import { registrarDecisionDirector } from '@/utils/auditLogger'
 import { cookies } from 'next/headers'
+import {
+  detectLotCategory,
+  generateLotCode,
+  getNextAnnualLotSeq,
+  mapInventarioTipoToLotCategory,
+  validateLotCode,
+} from '@/utils/limsCodes'
 
 // ===================== TIPOS =====================
 
@@ -29,6 +36,9 @@ export interface ArticuloInventario {
   analista_preparador?: string | null
   ensayo_destinado?: string | null
   foto_url?: string | null
+  en_uso?: boolean
+  categoria_micro?: string | null
+  parametros_calidad?: Record<string, any>
 }
 
 export interface Retesteo {
@@ -136,7 +146,7 @@ export async function getInventario(): Promise<ArticuloInventario[]> {
       else if (diff <= 30) estado = 'por_vencer'
     }
     
-    if (item.cantidad_stock <= 0 && estado !== 'inhabilitado') estado = 'agotado'
+    if (item.tipo !== 'esterilizacion' && item.cantidad_stock <= 0 && estado !== 'inhabilitado') estado = 'agotado'
     return { ...item, estado }
   })
 }
@@ -183,55 +193,49 @@ export async function obtenerEnsayosCatalogo() {
 export async function crearArticulo(data: Partial<ArticuloInventario>) {
   const supabase = await createClient()
 
-  const d = new Date()
-  const month = (d.getMonth() + 1).toString().padStart(2, '0')
-  const year = d.getFullYear().toString().slice(-2)
-  const mmaa = `${month}${year}`
-  
-  const TIPO_PREFIXES: Record<string, string> = {
-    reactivo: 'REA',
-    solucion_stock: 'SOL',
-    solucion_estandar: 'SOL',
-    consumible: 'CON',
-    epp: 'EPP',
-    vidreria: 'VID',
-    otro: 'OTR'
-  }
-  const prefix = TIPO_PREFIXES[data.tipo || 'reactivo'] || 'OTR'
+  const now = new Date()
+  const tipo = data.tipo || 'reactivo'
+  const lotCategory = mapInventarioTipoToLotCategory(tipo)
 
-  // Fetch the last generated code for the current year
-  const { data: ultimos } = await supabase
+  const { data: existentes } = await supabase
     .from('inventario')
-    .select('codigo_interno')
-    .ilike('codigo_interno', `INV-%-%${year}-%`)
-    .order('created_at', { ascending: false })
+    .select('codigo_interno, lote')
 
-  let num = 1
-  if (ultimos && ultimos.length > 0) {
-    const nums = ultimos
-      .map(e => parseInt(e.codigo_interno?.split('-')[3] || '0', 10))
-      .filter(n => !isNaN(n))
-    if (nums.length > 0) num = Math.max(...nums) + 1
+  const existingCodes = (existentes || [])
+    .flatMap(e => [e.codigo_interno, e.lote])
+    .filter((c): c is string => Boolean(c))
+
+  const nextSeq = getNextAnnualLotSeq(existingCodes, lotCategory, now)
+  const codigo = generateLotCode(lotCategory, nextSeq, now)
+
+  const rawLote = (data.lote || '').trim()
+  const loteOficial = validateLotCode(rawLote) ? rawLote.toUpperCase() : codigo
+  let notasFinales = data.notas || null
+  if (rawLote && !validateLotCode(rawLote)) {
+    const ref = `Lote fabricante: ${rawLote}`
+    notasFinales = notasFinales ? `${notasFinales}\n${ref}` : ref
   }
 
-  const codigo = `INV-${prefix}-${mmaa}-${num.toString().padStart(4, '0')}`
+  const esEsterilizacion = tipo === 'esterilizacion'
 
   const { error } = await supabase.from('inventario').insert({
     codigo_interno: codigo,
     nombre: data.nombre,
-    tipo: data.tipo || 'reactivo',
-    cantidad_stock: data.cantidad_stock || 0,
-    unidad_medida: data.unidad_medida || 'g',
-    lote: data.lote,
+    tipo,
+    cantidad_stock: esEsterilizacion ? 0 : (data.cantidad_stock || 0),
+    unidad_medida: esEsterilizacion ? 'proceso' : (data.unidad_medida || 'g'),
+    lote: loteOficial,
     fecha_vencimiento: data.fecha_vencimiento,
     fecha_retesteo: data.fecha_retesteo,
     proveedor: data.proveedor,
     ubicacion: data.ubicacion,
-    stock_minimo: data.stock_minimo || 0,
+    stock_minimo: esEsterilizacion ? 0 : (data.stock_minimo || 0),
     concentracion: data.concentracion,
     numero_cas: data.numero_cas,
     estado: 'vigente',
-    notas: data.notas,
+    en_uso: data.en_uso ?? true,
+    categoria_micro: data.categoria_micro || null,
+    notas: notasFinales,
     registrado_por_id: data.registrado_por_id,
     analista_preparador: data.analista_preparador,
     ensayo_destinado: data.ensayo_destinado,
@@ -240,8 +244,9 @@ export async function crearArticulo(data: Partial<ArticuloInventario>) {
 
   if (error) return { success: false, error: error.message }
   revalidatePath('/inventario')
+  revalidatePath('/microbiologia')
   revalidatePath('/')
-  return { success: true }
+  return { success: true, codigo_interno: codigo }
 }
 
 export async function actualizarArticulo(id: string, data: Partial<ArticuloInventario>) {
@@ -311,14 +316,21 @@ export async function solicitarSalida(mov: {
 }) {
   const supabase = await createClient()
 
-  // Comprobar que hay stock suficiente y no está inhabilitado
+  // Comprobar que hay stock suficiente, no es esterilización sin Kardex y no está inhabilitado
   const { data: item } = await supabase
     .from('inventario')
-    .select('cantidad_stock, fecha_retesteo')
+    .select('tipo, codigo_interno, cantidad_stock, fecha_retesteo')
     .eq('id', mov.inventario_id)
     .single()
 
   if (!item) return { success: false, error: 'Artículo no encontrado' }
+
+  if (item.tipo === 'esterilizacion' || detectLotCategory(item.codigo_interno || '') === 'EST') {
+    return {
+      success: false,
+      error: 'Los lotes de esterilización (LOTE-EST-MMYY-XXX) corresponden a procesos internos y no generan movimientos de descuento en Kardex.'
+    }
+  }
   
   if (item.fecha_retesteo) {
     const today = new Date()

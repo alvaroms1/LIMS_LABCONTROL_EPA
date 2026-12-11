@@ -2,7 +2,7 @@ import { createClient } from '@/utils/supabase/server'
 import crypto from 'crypto'
 
 export interface DetallesDecision {
-  modulo: 'ENSAYOS' | 'INVENTARIO' | 'RETESTEOS' | 'USUARIOS' | 'RECEPCION' | 'CALIBRACION'
+  modulo: 'ENSAYOS' | 'INVENTARIO' | 'RETESTEOS' | 'USUARIOS' | 'RECEPCION' | 'CALIBRACION' | 'VALIDACION_METODOS' | 'MICROBIOLOGIA'
   tipo_decision: 'APROBACION' | 'RECHAZO' | 'MODIFICACION' | 'AUTORIZACION' | 'SUSPENSION'
   entidad_codigo: string
   entidad_id?: string

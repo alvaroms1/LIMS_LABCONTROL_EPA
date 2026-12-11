@@ -80,7 +80,11 @@ export default function Sidebar() {
     closeTimer.current = window.setTimeout(() => closeFlyout(), 220);
   }, [closeFlyout]);
 
+  const isTouchOnly = () =>
+    typeof window !== "undefined" && window.matchMedia?.("(hover: none)").matches;
+
   const handleTriggerEnter = (id: string) => {
+    if (isTouchOnly()) return;
     window.clearTimeout(closeTimer.current);
     if (openIdRef.current) {
       if (openIdRef.current !== id) openCategory(id, false);
@@ -91,6 +95,7 @@ export default function Sidebar() {
   };
 
   const handleTriggerLeave = () => {
+    if (isTouchOnly()) return;
     window.clearTimeout(openTimer.current);
     scheduleClose();
   };
@@ -177,7 +182,7 @@ export default function Sidebar() {
           left: 0,
           bottom: 0,
           width: SIDEBAR_WIDTH,
-          height: "100vh",
+          height: "100dvh",
           zIndex: 50,
           display: "flex",
           flexDirection: "column",
@@ -275,7 +280,7 @@ export default function Sidebar() {
                   </span>
                 </span>
                 <span
-                  className={`text-[10px] leading-tight font-bold tracking-tight text-center ${
+                  className={`text-[9.5px] leading-[1.15] font-bold tracking-tight text-center whitespace-pre-line px-0.5 ${
                     isActive ? "text-primary" : "text-on-surface-variant group-hover:text-on-surface"
                   }`}
                 >
@@ -329,8 +334,10 @@ export default function Sidebar() {
             />
             <div
               key={openCat.id}
-              className={`nav-flyout-anim relative rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-outline-variant/40 shadow-2xl overflow-hidden ${
-                twoColumns ? "w-[36rem]" : "w-[24rem]"
+              className={`nav-flyout-anim relative rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-outline-variant/40 shadow-2xl overflow-hidden max-h-[calc(100dvh-24px)] flex flex-col ${
+                twoColumns
+                  ? "w-[min(36rem,calc(100vw-6.75rem))]"
+                  : "w-[min(24rem,calc(100vw-6.75rem))]"
               }`}
             >
               {/* Encabezado */}
@@ -350,7 +357,7 @@ export default function Sidebar() {
               </div>
 
               {/* Submódulos */}
-              <div className={`grid gap-1 p-2 ${twoColumns ? "grid-cols-2" : "grid-cols-1"}`}>
+              <div className={`grid gap-1 p-2 overflow-y-auto custom-scrollbar ${twoColumns ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"}`}>
                 {openCat.items.map((item) => {
                   const active = isPathActive(pathname, item.path);
                   return (
@@ -417,7 +424,7 @@ export default function Sidebar() {
                   className="flex items-center gap-1.5 text-[10px] font-bold text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
                 >
                   Buscar en todo el sistema
-                  <kbd className="px-1.5 py-0.5 rounded-md bg-surface-container border border-outline-variant/40">
+                  <kbd className="hidden md:inline px-1.5 py-0.5 rounded-md bg-surface-container border border-outline-variant/40">
                     {isMac ? "⌘K" : "Ctrl K"}
                   </kbd>
                 </button>

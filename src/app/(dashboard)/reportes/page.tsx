@@ -28,7 +28,7 @@ interface MuestraReporte {
   created_at: string
   aprobada: boolean
   fecha_aprobacion?: string | null
-  metricas: Record<string, MetricaEnsayo>
+  metricas: Record<string, any>
   estaciones_monitoreo?: { id: string, nombre: string, latitud: number, longitud: number, tipo_matriz: string }
   clientes?: { nombre_empresa: string, nit: string, direccion: string, telefono: string, email: string, contacto: string }
   usuarios?: { nombre_completo: string, rol: string }
@@ -138,8 +138,8 @@ export default function ReportesPage() {
   if (selectedGrupo) {
     const setParametros = new Set<string>()
     selectedGrupo.muestras.forEach(m => {
-      Object.entries(m.metricas).forEach(([nombre, metrica]) => {
-        if (metrica.asignado && metrica.resultado !== null && metrica.resultado !== undefined) {
+      Object.entries(m.metricas).forEach(([nombre, metrica]: [string, any]) => {
+        if (!nombre.startsWith('_') && metrica && typeof metrica === 'object' && metrica.asignado && metrica.resultado !== null && metrica.resultado !== undefined) {
           setParametros.add(nombre)
         }
       })
@@ -448,7 +448,12 @@ export default function ReportesPage() {
                     </tr>
                     <tr>
                       <td className="border border-black border-l-0 p-1 pl-2 bg-gray-100"># de Analisis:</td>
-                      <td className="border border-black border-r-0 p-1 text-center font-normal">{selectedGrupo.muestras.reduce((acc, m) => acc + Object.keys(m.metricas).length, 0)}</td>
+                      <td className="border border-black border-r-0 p-1 text-center font-normal">
+                        {selectedGrupo.muestras.reduce(
+                          (acc, m) => acc + Object.entries(m.metricas || {}).filter(([k, v]: [string, any]) => !k.startsWith('_') && v && typeof v === 'object' && v.asignado).length,
+                          0
+                        )}
+                      </td>
                     </tr>
                     <tr>
                       <td className="border border-black border-l-0 p-1 pl-2 bg-gray-100">Fecha de Toma de Muestras:</td>
@@ -526,7 +531,12 @@ export default function ReportesPage() {
                       {selectedGrupo.muestras.map((muestra) => (
                         <td key={`cod-${muestra.id}`} className="border border-black p-1 text-[9px]">
                           Código Muestra<br/>
-                          <span className="font-normal">{muestra.codigo_interno.split('-').pop()}</span>
+                          <span className="font-normal font-mono">{muestra.codigo_interno}</span>
+                          {typeof (muestra.metricas as any)?._codigo_analisis_fis === 'string' && (
+                            <span className="block font-mono text-[8px] text-gray-700">
+                              {(muestra.metricas as any)._codigo_analisis_fis}
+                            </span>
+                          )}
                         </td>
                       ))}
                     </tr>

@@ -26,7 +26,7 @@ interface MuestraRevision {
   created_at: string
   aprobada: boolean
   fecha_aprobacion?: string | null
-  metricas: Record<string, MetricaEnsayo>
+  metricas: Record<string, any>
   estaciones_monitoreo?: { id: string; nombre: string; tipo_matriz: string }
   usuarios?: { id: string; nombre_completo: string; rol: string }
 }
@@ -101,6 +101,12 @@ export default function RevisionPage() {
     
     if (esRechazoParcial && !comentariosRechazo.trim()) {
       alert('Debe ingresar un comentario explicando el motivo del rechazo para los parámetros seleccionados.')
+      return
+    }
+
+    if (!window.confirm(esRechazoParcial
+      ? '¿Confirma el rechazo parcial de los parámetros seleccionados?'
+      : '¿Desea confirmar la aprobación definitiva de los resultados de esta muestra?')) {
       return
     }
 
@@ -209,7 +215,10 @@ export default function RevisionPage() {
           </h2>
           {pendientes.map(muestra => {
             const ensayosAsignados = Object.entries(muestra.metricas || {})
-              .filter(([, m]) => m.asignado && m.resultado !== null && m.resultado !== undefined && m.resultado !== '' && m.aprobado !== true)
+              .filter(([key, m]: [string, any]) => !key.startsWith('_') && m && typeof m === 'object' && m.asignado && m.resultado !== null && m.resultado !== undefined && m.resultado !== '' && m.aprobado !== true) as [string, MetricaEnsayo][]
+            const codigoAnalisisFis = typeof (muestra.metricas as any)?._codigo_analisis_fis === 'string'
+              ? (muestra.metricas as any)._codigo_analisis_fis
+              : null
             const totalEnsayos = ensayosAsignados.length
             const fuera = ensayosAsignados.filter(([, m]) => cumpleNorma(m) === false).length
             const isOpen = expandedMuestra === muestra.id
@@ -229,6 +238,11 @@ export default function RevisionPage() {
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
                         <h3 className="font-bold text-on-surface text-title-sm">{muestra.codigo_interno}</h3>
+                        {codigoAnalisisFis && (
+                          <span className="text-xs font-mono font-bold px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-md">
+                            {codigoAnalisisFis}
+                          </span>
+                        )}
                         {fuera > 0 && (
                           <span className="text-xs font-bold uppercase px-2 py-0.5 bg-red-100 text-red-700 border border-red-200 rounded-full">
                             {fuera} fuera de norma
@@ -376,7 +390,11 @@ export default function RevisionPage() {
                 </h4>
               </div>
               <button
-                onClick={() => setActionModal({ isOpen: false, muestraId: '', codigoMuestra: '', ensayosAsignados: [] })}
+                onClick={() => {
+                  if (window.confirm('¿Estás seguro de que deseas salir? Se perderán los datos no guardados.')) {
+                    setActionModal({ isOpen: false, muestraId: '', codigoMuestra: '', ensayosAsignados: [] })
+                  }
+                }}
                 className="p-1.5 text-on-surface-variant hover:bg-surface-container rounded-full"
               >
                 <span className="material-symbols-outlined">close</span>
@@ -410,7 +428,11 @@ export default function RevisionPage() {
             <div className="p-5 bg-surface-container-low border-t border-outline-variant flex justify-end gap-3">
               <button
                 type="button"
-                onClick={() => setActionModal({ isOpen: false, muestraId: '', codigoMuestra: '', ensayosAsignados: [] })}
+                onClick={() => {
+                  if (window.confirm('¿Estás seguro de que deseas salir? Se perderán los datos no guardados.')) {
+                    setActionModal({ isOpen: false, muestraId: '', codigoMuestra: '', ensayosAsignados: [] })
+                  }
+                }}
                 className="px-6 py-2.5 rounded-full text-label-lg font-bold text-on-surface-variant hover:bg-surface-container transition-colors"
                 disabled={isSubmitting}
               >

@@ -2,6 +2,18 @@
 
 import { createClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
+import {
+  detectStationCategory,
+  generateMonitoringId,
+  generateStationCode,
+  generateTestItemCode,
+  getNextMonthlyMonitoringSeq,
+  getNextMonthlyTestItemSeq,
+  getNextPeTestItemSeq,
+  getNextStationConsecutive,
+  inferStationCategoryFromMonitoringType,
+  validateStationCode,
+} from '@/utils/limsCodes'
 
 // Estaciones de monitoreo por defecto para sembrar (seed)
 const DEFAULT_ESTACIONES = [
@@ -86,7 +98,7 @@ export async function getMuestras() {
     .from('muestras')
     .select(`
       *,
-      estaciones_monitoreo (id, nombre, latitud, longitud, tipo_matriz),
+      estaciones_monitoreo (id, nombre, latitud, longitud, tipo_matriz, codigo_estacion),
       usuarios!muestras_analista_id_fkey (id, nombre_completo, rol),
       responsable_muestreo: usuarios!muestras_responsable_muestreo_id_fkey (id, nombre_completo, rol),
       solicitudes_servicio (id, radicado)
@@ -135,27 +147,75 @@ export async function crearMonitoreo(datos: {
   let finalEstacionId = datos.estacionId
 
   // 1. Si no hay estación seleccionada o es una nueva, crearla / actualizarla
+  let stationCode = ''
+  const fecha = new Date()
+
   if (!finalEstacionId || finalEstacionId === 'new') {
     const { data: estExistente } = await supabase
       .from('estaciones_monitoreo')
-      .select('id')
+      .select('id, codigo_estacion')
       .ilike('nombre', datos.estacionNombre)
       .maybeSingle()
 
     if (estExistente) {
       finalEstacionId = estExistente.id
-      // Actualizar matriz de la estación existente y resetear GPS a nulo
+      stationCode = estExistente.codigo_estacion || ''
       await supabase
         .from('estaciones_monitoreo')
         .update({ tipo_matriz: datos.tipoMatriz, latitud: null, longitud: null })
         .eq('id', finalEstacionId)
     } else {
-      // Crear nueva estación SIN coordenadas iniciales (esperando ingreso del usuario)
+      const { data: existingStations } = await supabase
+        .from('estaciones_monitoreo')
+        .select('codigo_estacion')
+      const existingCodes = (existingStations || [])
+        .map(e => e.codigo_estacion)
+        .filter((c): c is string => Boolean(c))
+
+      const inferredCategory = inferStationCategoryFromMonitoringType(datos.tipoMonitoreo)
+      if (inferredCategory === 'cliente_externo') {
+        const seq = getNextStationConsecutive(existingCodes, {
+          category: 'cliente_externo',
+          clientConsecutive: 1,
+          date: fecha,
+        })
+        stationCode = generateStationCode({
+          category: 'cliente_externo',
+          clientConsecutive: 1,
+          stationConsecutive: seq,
+          date: fecha,
+        })
+      } else if (inferredCategory === 'prueba_evaluacion') {
+        const seq = getNextStationConsecutive(existingCodes, {
+          category: 'prueba_evaluacion',
+          date: fecha,
+        })
+        stationCode = generateStationCode({
+          category: 'prueba_evaluacion',
+          testConsecutive: seq,
+          date: fecha,
+        })
+      } else {
+        const seq = getNextStationConsecutive(existingCodes, {
+          category: 'cartagena_localidad',
+          localityNumber: 1,
+          date: fecha,
+        })
+        stationCode = generateStationCode({
+          category: 'cartagena_localidad',
+          localityNumber: 1,
+          stationConsecutive: seq,
+          date: fecha,
+        })
+      }
+
       const { data: nuevaEst, error: estError } = await supabase
         .from('estaciones_monitoreo')
         .insert({
           nombre: datos.estacionNombre,
           tipo_matriz: datos.tipoMatriz,
+          codigo_estacion: stationCode,
+          categoria_estacion: inferredCategory,
           latitud: null,
           longitud: null
         })
@@ -169,81 +229,80 @@ export async function crearMonitoreo(datos: {
       finalEstacionId = nuevaEst.id
     }
   } else {
-    // Si la estación ya existe, asegurar que actualizamos su matriz según lo seleccionado
+    const { data: estRow } = await supabase
+      .from('estaciones_monitoreo')
+      .select('codigo_estacion')
+      .eq('id', finalEstacionId)
+      .single()
+    stationCode = estRow?.codigo_estacion || ''
+
     await supabase
       .from('estaciones_monitoreo')
       .update({ tipo_matriz: datos.tipoMatriz })
       .eq('id', finalEstacionId)
   }
 
-  // 2. Determinar la sigla del tipo de monitoreo
-  let sigla = 'CS'
-  switch (datos.tipoMonitoreo) {
-    case 'Control y Seguimiento EPA': sigla = 'CS'; break;
-    case 'Solicitud Cliente Externo': sigla = 'EXT'; break;
-    case 'Investigación / Academia': sigla = 'IN'; break;
-    case 'Sentencia / Convenio': sigla = 'SC'; break;
-    case 'Pruebas PICCAP': sigla = 'PP'; break;
+  // Asegurar que la estación tiene un código oficial válido
+  if (!validateStationCode(stationCode)) {
+    const { data: existingStations } = await supabase
+      .from('estaciones_monitoreo')
+      .select('codigo_estacion')
+    const existingCodes = (existingStations || [])
+      .map(e => e.codigo_estacion)
+      .filter((c): c is string => Boolean(c))
+    const seq = getNextStationConsecutive(existingCodes, {
+      category: 'cartagena_localidad',
+      localityNumber: 1,
+      date: fecha,
+    })
+    stationCode = generateStationCode({
+      category: 'cartagena_localidad',
+      localityNumber: 1,
+      stationConsecutive: seq,
+      date: fecha,
+    })
+    await supabase
+      .from('estaciones_monitoreo')
+      .update({ codigo_estacion: stationCode, categoria_estacion: 'cartagena_localidad' })
+      .eq('id', finalEstacionId)
   }
 
-  // 3. Formato del código de muestra: EPA-MMYY-TYPE-0000X
-  const fecha = new Date()
-  const mes = String(fecha.getMonth() + 1).padStart(2, '0')
-  const anioCorto = String(fecha.getFullYear()).slice(-2)
-  const patronPrefijo = `EPA-${mes}${anioCorto}-${sigla}-`
-
-  const { data: muestrasExistentes, error: queryError } = await supabase
+  // 2. Generar Id_Monitoreo oficial: MON-MMYY-XXX (001..999/mes)
+  const { data: muestrasRefs } = await supabase
     .from('muestras')
-    .select('codigo_interno')
-    .ilike('codigo_interno', `EPA-%${anioCorto}-%`)
+    .select('codigo_interno, id_monitoreo')
 
-  let maxConsecutivo = 0
-  if (!queryError && muestrasExistentes && muestrasExistentes.length > 0) {
-    for (const m of muestrasExistentes) {
-      const partes = m.codigo_interno.split('-')
-      const numStr = partes[partes.length - 1]
-      const num = parseInt(numStr, 10)
-      if (!isNaN(num) && num > maxConsecutivo) {
-        maxConsecutivo = num
-      }
-    }
-  }
+  const existingMonitoringIds = Array.from(
+    new Set((muestrasRefs || []).map(m => m.id_monitoreo).filter((v): v is string => Boolean(v)))
+  )
+  const nextMonSeq = getNextMonthlyMonitoringSeq(existingMonitoringIds, fecha)
+  const nuevoIdMonitoreo = generateMonitoringId(nextMonSeq, fecha)
 
-  // 3b. Generar Id_Monitoreo dinámico con consecutivo de 4 dígitos que se reinicia cada AÑO (ej: MONIT-0526-0001)
-  const patronMonitoreoAnual = `MONIT-%${anioCorto}-%`
-  const { data: monExistentes } = await supabase
-    .from('muestras')
-    .select('id_monitoreo')
-    .ilike('id_monitoreo', patronMonitoreoAnual)
+  // 3. Calcular consecutivo base oficial de Ítems de Ensayo (IE-LX-MMYY-XXX / IE-CEXXX-MMYY-XXX / IE-CIXXX-MMYY-XXX / IE-PE-YY-XXX-XX)
+  const existingItemCodes = (muestrasRefs || [])
+    .map(m => m.codigo_interno)
+    .filter((v): v is string => Boolean(v))
 
-  let maxMonConsecutivo = 0
-  if (monExistentes && monExistentes.length > 0) {
-    const idsUnicos = Array.from(new Set(monExistentes.map(m => m.id_monitoreo).filter(Boolean)))
-    for (const idMon of idsUnicos) {
-      const partes = idMon.split('-')
-      const numStr = partes[partes.length - 1]
-      const num = parseInt(numStr, 10)
-      if (!isNaN(num) && num > maxMonConsecutivo) {
-        maxMonConsecutivo = num
-      }
-    }
-  }
-  const siguienteMon = maxMonConsecutivo + 1
-  const nuevoIdMonitoreo = `MONIT-${mes}${anioCorto}-${String(siguienteMon).padStart(4, '0')}`
+  const stationCategory = detectStationCategory(stationCode)
+  const baseItemSeq =
+    stationCategory === 'prueba_evaluacion'
+      ? getNextPeTestItemSeq(existingItemCodes, stationCode)
+      : getNextMonthlyTestItemSeq(existingItemCodes, stationCode, fecha)
 
   // 4. Preparar arreglo de muestras en lote (hasta 20 muestras)
   const muestrasAInsertar = []
   const cantidad = Math.min(20, Math.max(1, datos.cantidadMuestras))
 
-  for (let i = 1; i <= cantidad; i++) {
-    const siguienteNumero = maxConsecutivo + i
-    const numeroConPad = String(siguienteNumero).padStart(5, '0')
-    const codigo_interno = `EPA-${mes}${anioCorto}-${sigla}-${numeroConPad}`
+  let envasesParsed: any[] = []
+  try {
+    envasesParsed = JSON.parse(datos.envasesConfig || '[]')
+  } catch {
+    envasesParsed = []
+  }
 
-    let envasesParsed = []
-    try {
-      envasesParsed = JSON.parse(datos.envasesConfig || '[]')
-    } catch(e) {}
+  for (let i = 0; i < cantidad; i++) {
+    const itemSeq = baseItemSeq + i
+    const codigo_interno = generateTestItemCode(stationCode, itemSeq, fecha)
 
     muestrasAInsertar.push({
       codigo_interno,
@@ -252,13 +311,13 @@ export async function crearMonitoreo(datos: {
       responsable_muestreo_id: datos.responsableMuestreoId,
       fecha_recoleccion: datos.fechaRecoleccion,
       hora_monitoreo: null,
-      tipo_envase: null, 
+      tipo_envase: null,
       preservacion: null,
       estado: 'ingresada',
       metricas: { _tipoMonitoreo: datos.tipoMonitoreo, envases_requeridos: envasesParsed },
       id_monitoreo: nuevoIdMonitoreo,
       solicitud_servicio_id: datos.solicitud_servicio_id,
-      cliente_id: null 
+      cliente_id: null
     })
   }
 
@@ -274,7 +333,8 @@ export async function crearMonitoreo(datos: {
   }
 
   revalidatePath('/monitoreos')
-  return { success: true, data: dataInsertada }
+  revalidatePath('/microbiologia')
+  return { success: true, data: dataInsertada, idMonitoreo: nuevoIdMonitoreo }
 }
 
 /**

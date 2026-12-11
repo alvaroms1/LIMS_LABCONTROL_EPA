@@ -3,6 +3,12 @@
 import { createClient } from '@/utils/supabase/server'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { revalidatePath } from 'next/cache'
+import {
+  generateCalibrationCode,
+  getNextCalibrationSeq,
+  resolveCalibrationAssetCategory,
+  validateCalibrationCode,
+} from '@/utils/limsCodes'
 
 function createAdminClient() {
   return createSupabaseClient(
@@ -22,8 +28,9 @@ export interface ProveedorCalibracion {
 }
 
 export interface EquipoCalibracion {
-  id: number
+  id: string
   codigo_interno: string
+  codigo_calibracion: string | null
   nombre: string
   tipo: string
   marca: string | null
@@ -87,24 +94,27 @@ export async function crearEquipo(formData: FormData) {
   const userSupabase = await createClient()
   const adminSupabase = createAdminClient()
 
-  // 1. Obtener el último consecutivo para autogenerar el código (Ej: EQ-001)
-  const { data: ultimosEquipos } = await adminSupabase
+  const tipo = (formData.get('tipo') as string) || 'Equipo'
+  const assetCategory = resolveCalibrationAssetCategory(tipo)
+  const internalPrefix = assetCategory === 'INST' ? 'INST' : 'EQ'
+
+  // 1. Obtener todos los equipos para generar código interno y CCAL continuo sin reinicio anual
+  const { data: todosEquipos } = await adminSupabase
     .from('equipos')
-    .select('codigo_interno')
-    .ilike('codigo_interno', 'EQ-%')
-    .order('created_at', { ascending: false })
+    .select('codigo_interno, codigo_calibracion')
 
   let nuevoNumero = 1
-  if (ultimosEquipos && ultimosEquipos.length > 0) {
-    const numeros = ultimosEquipos
-      .map(e => parseInt(e.codigo_interno?.split('-')[1] || '0', 10))
+  if (todosEquipos && todosEquipos.length > 0) {
+    const numeros = todosEquipos
+      .filter(e => e.codigo_interno?.toUpperCase().startsWith(`${internalPrefix}-`))
+      .map(e => parseInt(e.codigo_interno?.split('-').pop() || '0', 10))
       .filter(n => !isNaN(n))
     if (numeros.length > 0) {
       nuevoNumero = Math.max(...numeros) + 1
     }
   }
 
-  const codigoInterno = `EQ-${nuevoNumero.toString().padStart(3, '0')}`
+  const codigoInterno = `${internalPrefix}-${nuevoNumero.toString().padStart(3, '0')}`
 
   // Helper to format date DD-MM-YY
   const today = new Date()
@@ -148,7 +158,6 @@ export async function crearEquipo(formData: FormData) {
 
   // 3. Extract strings from FormData
   const nombre = formData.get('nombre') as string
-  const tipo = formData.get('tipo') as string || 'Equipo'
   const marca = formData.get('marca') as string | null
   const modelo = formData.get('modelo') as string | null
   const equipo_matrix = formData.get('equipo_matrix') as string | null
@@ -169,8 +178,19 @@ export async function crearEquipo(formData: FormData) {
     estadoFinal = 'vencido'
   }
 
+  let codigoCalibracion: string | null = null
+  if (estadoFinal === 'calibrado' || estadoFinal === 'vencido') {
+    const existingCalibCodes = (todosEquipos || [])
+      .map(e => e.codigo_calibracion)
+      .filter((c): c is string => Boolean(c))
+    const nextCalSeq = getNextCalibrationSeq(existingCalibCodes, assetCategory)
+    const refDate = ultima_calibracion ? new Date(`${ultima_calibracion}T12:00:00`) : new Date()
+    codigoCalibracion = generateCalibrationCode(assetCategory, nextCalSeq, refDate)
+  }
+
   const payload = {
     codigo_interno: codigoInterno,
+    codigo_calibracion: codigoCalibracion,
     nombre,
     tipo,
     marca,
@@ -205,8 +225,12 @@ export async function actualizarEquipo(id: string, formData: FormData) {
   const userSupabase = await createClient()
   const adminSupabase = createAdminClient()
 
-  // Need to get the existing codigo_interno to reuse
-  const { data: existing } = await adminSupabase.from('equipos').select('codigo_interno, fotos, certificado_calibracion, certificado_calidad').eq('id', id).single()
+  // Need to get the existing codigo_interno & codigo_calibracion to reuse/assign
+  const { data: existing } = await adminSupabase
+    .from('equipos')
+    .select('codigo_interno, codigo_calibracion, tipo, ultima_calibracion, fotos, certificado_calibracion, certificado_calidad')
+    .eq('id', id)
+    .single()
   const codigoInterno = existing?.codigo_interno || `EQ-UNK`
 
   // Helper to format date DD-MM-YY
@@ -293,6 +317,26 @@ export async function actualizarEquipo(id: string, formData: FormData) {
     certificado_calidad: certCalidadUrl
   }
 
+  const effectiveTipo = tipo || existing?.tipo || 'Equipo'
+  const assetCategory = resolveCalibrationAssetCategory(effectiveTipo)
+  const needsNewCalCode =
+    estadoFinal === 'calibrado' &&
+    (!existing?.codigo_calibracion ||
+      !validateCalibrationCode(existing.codigo_calibracion) ||
+      (ultima_calibracion && ultima_calibracion !== existing.ultima_calibracion))
+
+  if (needsNewCalCode) {
+    const { data: calCodesRows } = await adminSupabase
+      .from('equipos')
+      .select('codigo_calibracion')
+    const existingCalibCodes = (calCodesRows || [])
+      .map(e => e.codigo_calibracion)
+      .filter((c): c is string => Boolean(c))
+    const nextCalSeq = getNextCalibrationSeq(existingCalibCodes, assetCategory)
+    const refDate = ultima_calibracion ? new Date(`${ultima_calibracion}T12:00:00`) : new Date()
+    payload.codigo_calibracion = generateCalibrationCode(assetCategory, nextCalSeq, refDate)
+  }
+
   if (nombre) payload.nombre = nombre
   if (tipo) payload.tipo = tipo
   if (marca) payload.marca = marca
@@ -309,6 +353,7 @@ export async function actualizarEquipo(id: string, formData: FormData) {
   }
 
   revalidatePath('/calibracion')
+  revalidatePath('/microbiologia')
   revalidatePath('/')
   return { success: true }
 }

@@ -232,7 +232,19 @@ body {
   animation: navPaletteEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Scrollbar personalizado sutil para menús y paletas */
+/* Respuesta táctil inmediata en Android/iOS y sin destello azul al pulsar */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Scrollbar personalizado compatible con Windows (Edge/Firefox/Chrome), macOS y Android */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-outline-variant) transparent;
+}
 .custom-scrollbar::-webkit-scrollbar {
   width: 5px;
   height: 5px;
@@ -246,6 +258,45 @@ body {
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: var(--color-outline);
+}
+
+/* Clases de soporte para Microbiología (ColonyCount EPA) */
+.font-mono-code {
+  font-family: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-container {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-chart-box {
+    height: 140px !important;
+  }
+
+  .print-photo-box {
+    aspect-ratio: auto !important;
+    height: 162px !important;
+  }
 }
 
 

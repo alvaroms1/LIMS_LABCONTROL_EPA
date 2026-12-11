@@ -12,6 +12,14 @@ import {
 } from './actions'
 import LocationPickerMap from '@/components/LocationPickerMap'
 import StationDetailMap from '@/components/StationDetailMap'
+import {
+  CARTAGENA_LOCALIDADES,
+  STATION_CATEGORY_META,
+  detectStationCategory,
+  generateStationCode,
+  getNextStationConsecutive,
+  type StationCategory,
+} from '@/utils/limsCodes'
 
 export default function EstacionesPage() {
   const [estaciones, setEstaciones] = useState<EstacionConMetricas[]>([])
@@ -33,6 +41,10 @@ export default function EstacionesPage() {
 
   // Campos de formulario
   const [formNombre, setFormNombre] = useState('')
+  const [formCategoria, setFormCategoria] = useState<StationCategory>('cartagena_localidad')
+  const [formLocalityNumber, setFormLocalityNumber] = useState<number>(1)
+  const [formClientConsecutive, setFormClientConsecutive] = useState<number>(1)
+  const [formZona, setFormZona] = useState('')
   const [formLatitud, setFormLatitud] = useState('')
   const [formLongitud, setFormLongitud] = useState('')
   const [formTipoMatriz, setFormTipoMatriz] = useState('')
@@ -82,6 +94,10 @@ export default function EstacionesPage() {
   function handleAbrirCrear() {
     setEditingEstacion(null)
     setFormNombre('')
+    setFormCategoria('cartagena_localidad')
+    setFormLocalityNumber(1)
+    setFormClientConsecutive(1)
+    setFormZona('')
     setFormLatitud('')
     setFormLongitud('')
     setFormTipoMatriz('')
@@ -94,6 +110,8 @@ export default function EstacionesPage() {
     e.stopPropagation()
     setEditingEstacion(est)
     setFormNombre(est.nombre)
+    setFormCategoria(est.categoria_estacion || detectStationCategory(est.codigo_estacion) || 'cartagena_localidad')
+    setFormZona(est.zona || '')
     setFormLatitud(est.latitud.toString())
     setFormLongitud(est.longitud.toString())
     setFormTipoMatriz(est.tipo_matriz)
@@ -161,6 +179,7 @@ export default function EstacionesPage() {
           longitud: lng,
           tipoMatriz: formTipoMatriz,
           codigoEstacion: editingEstacion.codigo_estacion,
+          zona: formZona || null,
           fotos: formFotos
         })
 
@@ -171,6 +190,7 @@ export default function EstacionesPage() {
             latitud: lat,
             longitud: lng,
             tipo_matriz: formTipoMatriz,
+            zona: formZona || null,
             fotos: formFotos
           }
           setEstaciones(prev => prev.map(e => e.id === editingEstacion.id ? updatedEst : e))
@@ -189,6 +209,10 @@ export default function EstacionesPage() {
           latitud: lat,
           longitud: lng,
           tipoMatriz: formTipoMatriz,
+          categoriaEstacion: formCategoria,
+          localityNumber: formLocalityNumber,
+          clientConsecutive: formClientConsecutive,
+          zona: formZona,
           fotos: formFotos
         })
 
@@ -522,6 +546,97 @@ export default function EstacionesPage() {
                   onChange={(e) => setFormNombre(e.target.value)}
                   placeholder="Ej. Bahía de Cartagena - Sector Centro"
                   required
+                  className="w-full bg-white border border-outline-variant rounded-xl px-4 py-2.5 text-body-md outline-none focus:ring-2 focus:ring-primary"
+                />
+              </div>
+
+              {/* Categoría y código oficial EPA */}
+              {!editingEstacion && (
+                <div className="p-4 rounded-xl bg-primary/5 border border-primary/20 space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="space-y-1">
+                      <label className="text-xs uppercase font-bold text-primary">Categoría de Estación</label>
+                      <select
+                        value={formCategoria}
+                        onChange={(e) => setFormCategoria(e.target.value as StationCategory)}
+                        className="w-full bg-white border border-outline-variant rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
+                      >
+                        {(Object.keys(STATION_CATEGORY_META) as StationCategory[]).map(cat => (
+                          <option key={cat} value={cat}>
+                            {STATION_CATEGORY_META[cat].shortLabel} — {STATION_CATEGORY_META[cat].patternHint}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {formCategoria === 'cartagena_localidad' && (
+                      <div className="space-y-1">
+                        <label className="text-xs uppercase font-bold text-primary">Localidad Cartagena</label>
+                        <select
+                          value={formLocalityNumber}
+                          onChange={(e) => setFormLocalityNumber(Number(e.target.value))}
+                          className="w-full bg-white border border-outline-variant rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
+                        >
+                          {CARTAGENA_LOCALIDADES.map(loc => (
+                            <option key={loc.number} value={loc.number}>{loc.name}</option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+
+                    {(formCategoria === 'cliente_externo' || formCategoria === 'cliente_interno') && (
+                      <div className="space-y-1">
+                        <label className="text-xs uppercase font-bold text-primary">Consecutivo de Cliente (001–999)</label>
+                        <input
+                          type="number"
+                          min={1}
+                          max={999}
+                          value={formClientConsecutive}
+                          onChange={(e) => setFormClientConsecutive(Math.max(1, Math.min(999, Number(e.target.value) || 1)))}
+                          className="w-full bg-white border border-outline-variant rounded-xl px-3 py-2 text-sm font-mono outline-none focus:ring-2 focus:ring-primary"
+                        />
+                      </div>
+                    )}
+
+                    {formCategoria === 'prueba_evaluacion' && (
+                      <div className="space-y-1">
+                        <label className="text-xs uppercase font-bold text-primary">Programa Evaluación (PICCAP)</label>
+                        <div className="bg-white border border-outline-variant rounded-xl px-3 py-2 text-xs text-on-surface-variant">
+                          Formato <span className="font-mono font-bold text-primary">EST-PE-YY-XXX</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+                    <span className="text-on-surface-variant font-medium">Vista previa del código asignado:</span>
+                    <span className="font-mono font-bold text-primary bg-white px-2.5 py-1 rounded-lg border border-primary/30">
+                      {(() => {
+                        const codes = estaciones.map(s => s.codigo_estacion)
+                        const now = new Date()
+                        if (formCategoria === 'cartagena_localidad') {
+                          const seq = getNextStationConsecutive(codes, { category: 'cartagena_localidad', localityNumber: formLocalityNumber, date: now })
+                          return generateStationCode({ category: 'cartagena_localidad', localityNumber: formLocalityNumber, stationConsecutive: seq, date: now })
+                        }
+                        if (formCategoria === 'cliente_externo' || formCategoria === 'cliente_interno') {
+                          const seq = getNextStationConsecutive(codes, { category: formCategoria, clientConsecutive: formClientConsecutive, date: now })
+                          return generateStationCode({ category: formCategoria, clientConsecutive: formClientConsecutive, stationConsecutive: seq, date: now })
+                        }
+                        const seq = getNextStationConsecutive(codes, { category: 'prueba_evaluacion', date: now })
+                        return generateStationCode({ category: 'prueba_evaluacion', testConsecutive: seq, date: now })
+                      })()}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              <div className="space-y-1">
+                <label className="text-xs uppercase font-bold text-on-surface-variant">Zona / Cuerpo de Agua (Opcional)</label>
+                <input
+                  type="text"
+                  value={formZona}
+                  onChange={(e) => setFormZona(e.target.value)}
+                  placeholder="Ej. Localidad 2 • Zona Norte / Cuerpo Estuarino"
                   className="w-full bg-white border border-outline-variant rounded-xl px-4 py-2.5 text-body-md outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>

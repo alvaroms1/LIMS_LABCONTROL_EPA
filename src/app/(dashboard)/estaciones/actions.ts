@@ -2,6 +2,13 @@
 
 import { createClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
+import {
+  detectStationCategory,
+  generateStationCode,
+  getNextStationConsecutive,
+  validateStationCode,
+  type StationCategory,
+} from '@/utils/limsCodes'
 
 export interface EstacionConMetricas {
   id: string
@@ -10,6 +17,8 @@ export interface EstacionConMetricas {
   longitud: number
   tipo_matriz: string
   codigo_estacion: string
+  categoria_estacion: StationCategory
+  zona: string | null
   fotos: string[]
   created_at: string
   cantidadMuestras: number
@@ -51,31 +60,7 @@ export async function getEstacionesConMetricas(): Promise<EstacionConMetricas[]>
     })
   }
 
-  // Calcular el formato del código: EST-MMYY-00X
-  const fecha = new Date()
-  const mes = String(fecha.getMonth() + 1).padStart(2, '0')
-  const anioCorto = String(fecha.getFullYear()).slice(-2)
-  const patronPrefijo = `EST-${mes}${anioCorto}-`
-
-  // Si hay alguna estación que no coincida con el formato nuevo, actualizaremos TODAS en lote secuencialmente
-  const necesitaActualizar = estaciones.some(e => !e.codigo_estacion || !e.codigo_estacion.startsWith(patronPrefijo))
-
-  if (necesitaActualizar) {
-    console.log('Migrando códigos de estaciones existentes al formato EST-MMYY-00X...')
-    for (let i = 0; i < estaciones.length; i++) {
-      const nuevoCodigo = `${patronPrefijo}${String(i + 1).padStart(3, '0')}`
-      await supabase
-        .from('estaciones_monitoreo')
-        .update({ codigo_estacion: nuevoCodigo })
-        .eq('id', estaciones[i].id)
-      estaciones[i].codigo_estacion = nuevoCodigo
-    }
-  }
-
-  // Volver a ordenar por created_at descendiente para mostrar los más nuevos primero en la tabla
-  estaciones.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
-
-  // 2. Obtener muestras básicas para calcular conteos y fechas
+  // 2. Obtener muestras básicas para calcular conteos y fechas (preservando códigos oficiales)
   const { data: muestras, error: mError } = await supabase
     .from('muestras')
     .select('estacion_id, fecha_recoleccion')
@@ -84,22 +69,26 @@ export async function getEstacionesConMetricas(): Promise<EstacionConMetricas[]>
     console.error('Error al obtener muestras para métricas:', mError)
   }
 
+  estaciones.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+
   // 3. Mapear y procesar las métricas
   return estaciones.map(est => {
-    const codigo = est.codigo_estacion
-    
-    // Filtrar muestras asociadas a esta estación
+    const codigo = est.codigo_estacion || 'S/C'
+    const detectedCat =
+      (est.categoria_estacion as StationCategory | null) ||
+      detectStationCategory(codigo) ||
+      'cartagena_localidad'
+
     const muestrasDeEstacion = muestras ? muestras.filter(m => m.estacion_id === est.id) : []
     const cantidadMuestras = muestrasDeEstacion.length
 
-    // Obtener la fecha más reciente de monitoreo
     let fechaUltimoMonitoreo: string | null = null
     if (cantidadMuestras > 0) {
       const fechasValidas = muestrasDeEstacion
         .map(m => m.fecha_recoleccion)
         .filter(f => !!f)
         .sort((a, b) => new Date(b).getTime() - new Date(a).getTime())
-      
+
       if (fechasValidas.length > 0) {
         fechaUltimoMonitoreo = fechasValidas[0]
       }
@@ -112,6 +101,8 @@ export async function getEstacionesConMetricas(): Promise<EstacionConMetricas[]>
       longitud: Number(est.longitud) || 0,
       tipo_matriz: est.tipo_matriz || 'Agua Superficial',
       codigo_estacion: codigo,
+      categoria_estacion: detectedCat,
+      zona: est.zona || null,
       fotos: est.fotos || [],
       created_at: est.created_at,
       cantidadMuestras,
@@ -121,7 +112,8 @@ export async function getEstacionesConMetricas(): Promise<EstacionConMetricas[]>
 }
 
 /**
- * Crea una nueva estación de monitoreo. Autogenera el código único si es necesario.
+ * Crea una nueva estación de monitoreo siguiendo las 4 estructuras oficiales:
+ * EST-LX-MMYY-XXX, EST-CEXXX-MMYY-XX, EST-CIXXX-MMYY-XX, EST-PE-YY-XXX.
  */
 export async function crearEstacion(datos: {
   nombre: string
@@ -129,6 +121,10 @@ export async function crearEstacion(datos: {
   longitud: number
   tipoMatriz: string
   fotos: string[]
+  categoriaEstacion?: StationCategory
+  localityNumber?: number
+  clientConsecutive?: number
+  zona?: string
 }) {
   const supabase = await createClient()
 
@@ -136,26 +132,68 @@ export async function crearEstacion(datos: {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { success: false, error: 'No autenticado' }
 
-  // 2. Autogenerar código único secuencial: EST-MMYY-00X
+  // 2. Autogenerar código único secuencial oficial
   const fecha = new Date()
-  const mes = String(fecha.getMonth() + 1).padStart(2, '0')
-  const anioCorto = String(fecha.getFullYear()).slice(-2)
-  const patronPrefijo = `EST-${mes}${anioCorto}-`
+  const categoria: StationCategory = datos.categoriaEstacion || 'cartagena_localidad'
+  const localityNumber = Math.max(1, Number(datos.localityNumber) || 1)
+  const clientConsecutive = Math.max(1, Number(datos.clientConsecutive) || 1)
 
   const { data: existentes } = await supabase
     .from('estaciones_monitoreo')
     .select('codigo_estacion')
-  
-  let maxNum = 0
-  if (existentes) {
-    existentes.forEach(e => {
-      if (e.codigo_estacion && e.codigo_estacion.startsWith(patronPrefijo)) {
-        const num = parseInt(e.codigo_estacion.replace(patronPrefijo, ''), 10)
-        if (!isNaN(num) && num > maxNum) maxNum = num
-      }
+
+  const existingCodes = (existentes || [])
+    .map(e => e.codigo_estacion)
+    .filter((c): c is string => Boolean(c))
+
+  let codigo_estacion = ''
+  if (categoria === 'cartagena_localidad') {
+    const seq = getNextStationConsecutive(existingCodes, {
+      category: 'cartagena_localidad',
+      localityNumber,
+      date: fecha,
+    })
+    codigo_estacion = generateStationCode({
+      category: 'cartagena_localidad',
+      localityNumber,
+      stationConsecutive: seq,
+      date: fecha,
+    })
+  } else if (categoria === 'cliente_externo') {
+    const seq = getNextStationConsecutive(existingCodes, {
+      category: 'cliente_externo',
+      clientConsecutive,
+      date: fecha,
+    })
+    codigo_estacion = generateStationCode({
+      category: 'cliente_externo',
+      clientConsecutive,
+      stationConsecutive: seq,
+      date: fecha,
+    })
+  } else if (categoria === 'cliente_interno') {
+    const seq = getNextStationConsecutive(existingCodes, {
+      category: 'cliente_interno',
+      clientConsecutive,
+      date: fecha,
+    })
+    codigo_estacion = generateStationCode({
+      category: 'cliente_interno',
+      clientConsecutive,
+      stationConsecutive: seq,
+      date: fecha,
+    })
+  } else {
+    const seq = getNextStationConsecutive(existingCodes, {
+      category: 'prueba_evaluacion',
+      date: fecha,
+    })
+    codigo_estacion = generateStationCode({
+      category: 'prueba_evaluacion',
+      testConsecutive: seq,
+      date: fecha,
     })
   }
-  const codigo_estacion = `${patronPrefijo}${String(maxNum + 1).padStart(3, '0')}`
 
   // 3. Insertar estación
   const { data, error } = await supabase
@@ -166,6 +204,8 @@ export async function crearEstacion(datos: {
       longitud: datos.longitud,
       tipo_matriz: datos.tipoMatriz,
       codigo_estacion,
+      categoria_estacion: categoria,
+      zona: datos.zona || null,
       fotos: datos.fotos
     })
     .select()
@@ -177,7 +217,8 @@ export async function crearEstacion(datos: {
   }
 
   revalidatePath('/estaciones')
-  revalidatePath('/muestras')
+  revalidatePath('/monitoreos')
+  revalidatePath('/microbiologia')
   revalidatePath('/')
   return { success: true, data }
 }
@@ -191,6 +232,7 @@ export async function actualizarEstacion(id: string, datos: {
   longitud: number
   tipoMatriz: string
   codigoEstacion: string
+  zona?: string | null
   fotos: string[]
 }) {
   const supabase = await createClient()
@@ -198,6 +240,15 @@ export async function actualizarEstacion(id: string, datos: {
   // 1. Validar sesión
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { success: false, error: 'No autenticado' }
+
+  const normalizedCode = (datos.codigoEstacion || '').trim().toUpperCase()
+  if (!validateStationCode(normalizedCode)) {
+    return {
+      success: false,
+      error: 'Código de estación inválido. Use EST-LX-MMYY-XXX, EST-CEXXX-MMYY-XX, EST-CIXXX-MMYY-XX o EST-PE-YY-XXX.'
+    }
+  }
+  const categoria_estacion = detectStationCategory(normalizedCode) || 'cartagena_localidad'
 
   // 2. Actualizar
   const { error } = await supabase
@@ -207,7 +258,9 @@ export async function actualizarEstacion(id: string, datos: {
       latitud: datos.latitud,
       longitud: datos.longitud,
       tipo_matriz: datos.tipoMatriz,
-      codigo_estacion: datos.codigoEstacion,
+      codigo_estacion: normalizedCode,
+      categoria_estacion,
+      zona: datos.zona ?? null,
       fotos: datos.fotos
     })
     .eq('id', id)
@@ -218,7 +271,8 @@ export async function actualizarEstacion(id: string, datos: {
   }
 
   revalidatePath('/estaciones')
-  revalidatePath('/muestras')
+  revalidatePath('/monitoreos')
+  revalidatePath('/microbiologia')
   revalidatePath('/')
   return { success: true }
 }

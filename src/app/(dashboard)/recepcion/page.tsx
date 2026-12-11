@@ -153,7 +153,7 @@ export default function RecepcionPage() {
     const map: Record<string, LoteMonitoreo> = {}
 
     muestrasFiltradas.forEach((m) => {
-      const idMon = m.id_monitoreo || 'MONIT-GENERAL'
+      const idMon = m.id_monitoreo || 'MON-SIN-ASIGNAR'
       if (!map[idMon]) {
         map[idMon] = {
           id_monitoreo: idMon,
@@ -322,7 +322,7 @@ export default function RecepcionPage() {
           </span>
           <input
             type="text"
-            placeholder="Buscar por código (EPA-...), monitoreo, estación, cliente o radicado..."
+            placeholder="Buscar por código (IE-...), monitoreo (MON-...), estación, cliente o radicado..."
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
             className="w-full bg-white border border-outline-variant/40 rounded-xl pl-11 pr-4 py-2.5 text-xs outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all placeholder:text-on-surface-variant/60"

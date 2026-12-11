@@ -673,10 +673,15 @@ export default function CalibracionPage() {
                       </div>
                       <div>
                         <h4 className="font-bold text-body-lg text-on-surface leading-tight">{eq.nombre}</h4>
-                        <div className="flex items-center gap-2 mt-1">
+                        <div className="flex items-center flex-wrap gap-2 mt-1">
                           <span className="text-[10px] font-mono bg-surface-container-high px-1.5 py-0.5 rounded text-on-surface-variant border border-outline-variant">
                             {eq.codigo_interno || 'N/A'}
                           </span>
+                          {eq.codigo_calibracion && (
+                            <span className="text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded border border-emerald-200">
+                              {eq.codigo_calibracion}
+                            </span>
+                          )}
                           <span className="text-xs text-on-surface-variant truncate max-w-[150px]">Mod: {eq.modelo || 'N/A'}</span>
                         </div>
                       </div>
@@ -729,7 +734,14 @@ export default function CalibracionPage() {
                     <h3 className="text-xl font-bold text-on-surface mb-1 leading-tight">
                       {selectedEquipo.nombre}
                     </h3>
-                    <p className="text-sm font-mono text-on-surface-variant flex items-center gap-1.5 mt-1">{selectedEquipo.codigo_interno}</p>
+                    <div className="flex flex-wrap items-center gap-2 mt-1">
+                      <p className="text-sm font-mono text-on-surface-variant">{selectedEquipo.codigo_interno}</p>
+                      {selectedEquipo.codigo_calibracion && (
+                        <span className="text-xs font-mono font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded border border-emerald-200">
+                          {selectedEquipo.codigo_calibracion}
+                        </span>
+                      )}
+                    </div>
                   </div>
                   <div className="flex flex-col items-end gap-2 shrink-0">
                     <span className={`text-xs font-bold px-2.5 py-1 rounded-full border text-center ${getEstadoColor(selectedEquipo.estado_calibracion)}`}>
@@ -780,6 +792,10 @@ export default function CalibracionPage() {
 
                 <div className="space-y-4">
                   <div className="bg-surface-container-low p-3 rounded-xl border border-outline-variant/30 space-y-2">
+                    <div className="flex justify-between border-b border-outline-variant/50 pb-1">
+                      <span className="text-xs text-on-surface-variant font-bold">Cód. Calibración (CCAL)</span>
+                      <span className="text-xs font-mono font-bold text-primary">{selectedEquipo.codigo_calibracion || 'Sin Asignar'}</span>
+                    </div>
                     <div className="flex justify-between border-b border-outline-variant/50 pb-1">
                       <span className="text-xs text-on-surface-variant font-bold">Modelo</span>
                       <span className="text-xs font-mono">{selectedEquipo.modelo || 'N/A'}</span>

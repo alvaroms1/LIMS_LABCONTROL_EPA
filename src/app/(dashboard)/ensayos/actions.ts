@@ -2,6 +2,33 @@
 
 import { createClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
+import {
+  generateAnalysisCode,
+  getNextDailyAnalysisSeq,
+  validateAnalysisCode,
+} from '@/utils/limsCodes'
+
+async function ensureFisAnalysisCode(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  metricas: Record<string, any>
+): Promise<string> {
+  const existingCode = metricas?._codigo_analisis_fis
+  if (typeof existingCode === 'string' && validateAnalysisCode(existingCode, 'FIS')) {
+    return existingCode.trim().toUpperCase()
+  }
+
+  const { data: rows } = await supabase
+    .from('muestras')
+    .select('metricas')
+
+  const existingCodes = (rows || [])
+    .map((r: any) => r?.metricas?._codigo_analisis_fis)
+    .filter((c: unknown): c is string => typeof c === 'string' && c.length > 0)
+
+  const now = new Date()
+  const seq = getNextDailyAnalysisSeq(existingCodes, now, 'FIS')
+  return generateAnalysisCode(now, seq, 'FIS')
+}
 
 /**
  * Obtiene las estaciones, el catálogo de ensayos físico-químicos dinámicos
@@ -35,7 +62,7 @@ export async function getEstacionesConMuestras() {
     .from('muestras')
     .select(`
       *,
-      estaciones_monitoreo (id, nombre, tipo_matriz)
+      estaciones_monitoreo (id, nombre, tipo_matriz, codigo_estacion)
     `)
     .order('created_at', { ascending: false })
 
@@ -60,11 +87,17 @@ export async function guardarAsignacionEnsayos(
   nuevoEstado: 'ingresada' | 'registrada' | 'en_analisis' | 'completada' | 'rechazada'
 ) {
   const supabase = await createClient()
+  const codigoAnalisisFis = await ensureFisAnalysisCode(supabase, metricasActualizadas)
+
+  const metricasConCodigo = {
+    ...metricasActualizadas,
+    _codigo_analisis_fis: codigoAnalisisFis,
+  }
 
   const { error } = await supabase
     .from('muestras')
     .update({
-      metricas: metricasActualizadas,
+      metricas: metricasConCodigo,
       estado: nuevoEstado
     })
     .eq('id', muestraId)
@@ -76,8 +109,10 @@ export async function guardarAsignacionEnsayos(
 
   revalidatePath('/ensayos')
   revalidatePath('/muestras')
+  revalidatePath('/revision')
+  revalidatePath('/reportes')
   revalidatePath('/')
-  return { success: true }
+  return { success: true, codigoAnalisisFis }
 }
 
 /**
@@ -108,17 +143,25 @@ export async function guardarResultadosEnsayos(
   }
 
   const dbMetricas = dbMuestra.metricas as Record<string, any> || {}
+  const codigoAnalisisFis = await ensureFisAnalysisCode(supabase, {
+    ...dbMetricas,
+    ...metricasActualizadas,
+  })
 
   // 2. Fusionar métricas de forma segura: si ya estaba aprobado en DB, ignorar lo que manda el frontend
-  const metricasSeguras = { ...metricasActualizadas }
+  const metricasSeguras: Record<string, any> = {
+    ...metricasActualizadas,
+    _codigo_analisis_fis: codigoAnalisisFis,
+  }
   Object.keys(metricasSeguras).forEach(ensayo_nombre => {
+    if (ensayo_nombre.startsWith('_')) return
     if (dbMetricas[ensayo_nombre]?.aprobado === true) {
       // Restaurar el valor original de la DB para protegerlo de cambios
       metricasSeguras[ensayo_nombre] = dbMetricas[ensayo_nombre]
     }
   })
 
-  // 3. Actualizar tabla muestras (sistema actual JSON)
+  // 3. Actualizar tabla muestras (sistema actual JSON con A-FIS-DDMMYY-XXXX)
   const { error } = await supabase
     .from('muestras')
     .update({
@@ -132,39 +175,14 @@ export async function guardarResultadosEnsayos(
     return { success: false, error: error.message }
   }
 
-  // 4. Insertar/Actualizar en la nueva tabla relacional resultados_analisis
-  if (datosAdicionales) {
-    const recordsToUpsert: any[] = [];
-    Object.entries(metricasSeguras).forEach(([ensayo_nombre, metrica]) => {
-      if (metrica.resultado !== undefined && metrica.resultado !== null && metrica.resultado !== '') {
-        recordsToUpsert.push({
-          muestra_id: muestraId,
-          codigo_muestra: datosAdicionales.codigo_muestra,
-          id_estacion: datosAdicionales.id_estacion,
-          id_monitoreo: datosAdicionales.id_monitoreo,
-          ensayo_nombre: ensayo_nombre,
-          metodo: metrica.metodo || null,
-          resultado: metrica.resultado.toString(),
-          fecha_analisis: metrica.fecha_analisis || new Date().toISOString()
-        });
-      }
-    });
-
-    if (recordsToUpsert.length > 0) {
-      const { error: upsertError } = await supabase
-        .from('resultados_analisis')
-        .upsert(recordsToUpsert, { onConflict: 'muestra_id,ensayo_nombre' });
-        
-      if (upsertError) {
-        console.error('Error al insertar en resultados_analisis:', upsertError);
-      }
-    }
-  }
+  void datosAdicionales
 
   revalidatePath('/ensayos')
   revalidatePath('/muestras')
+  revalidatePath('/revision')
+  revalidatePath('/reportes')
   revalidatePath('/')
-  return { success: true }
+  return { success: true, codigoAnalisisFis }
 }
 
 /**

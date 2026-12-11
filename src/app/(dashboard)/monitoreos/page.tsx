@@ -21,6 +21,7 @@ import LimsCrudModule from '@/components/LimsCrudModule'
 interface Estacion {
   id: string
   nombre: string
+  codigo_estacion?: string | null
   latitud: number | null
   longitud: number | null
   tipo_matriz: string
@@ -1470,7 +1471,7 @@ export default function MuestrasPage() {
             fields={[
               { name: 'codigo', label: 'Código Reporte Campo', required: true, placeholder: 'Ej. RCAM-2026-041' },
               { name: 'plan_asociado', label: 'Plan / Orden Asociada', required: true, placeholder: 'Ej. PLN-2026-08' },
-              { name: 'estacion', label: 'Estación de Muestreo', required: true, placeholder: 'Ej. EST-01: Puente Juanchito' },
+              { name: 'estacion', label: 'Estación de Muestreo', required: true, placeholder: 'Ej. EST-L1-1226-001: Estación Bocana' },
               { name: 'fecha_hora_toma', label: 'Fecha y Hora de Toma', required: true, placeholder: 'Ej. 2026-03-19 08:35' },
               { name: 'condicion_climatica', label: 'Condición Climática', type: 'select', required: true, options: ['Soleado / Despejado', 'Parcialmente Nublado', 'Nublado', 'Lluvia Ligera', 'Tormenta / Creciente'] },
               { name: 'ph_insitu', label: 'pH In-Situ (Unid. pH)', required: true, placeholder: 'Ej. 7.34' },
@@ -1764,7 +1765,10 @@ export default function MuestrasPage() {
                   {dropdownEstacionOpen && (
                     <div className="absolute left-0 right-0 mt-1 max-h-48 overflow-y-auto bg-white border border-outline-variant rounded-xl shadow-xl z-50 divide-y divide-outline-variant/30">
                       {estaciones
-                        .filter(est => est.nombre.toLowerCase().includes(busquedaEstacion.toLowerCase()))
+                        .filter(est =>
+                          est.nombre.toLowerCase().includes(busquedaEstacion.toLowerCase()) ||
+                          (est.codigo_estacion || '').toLowerCase().includes(busquedaEstacion.toLowerCase())
+                        )
                         .map(est => (
                           <button
                             key={est.id}
@@ -1780,6 +1784,11 @@ export default function MuestrasPage() {
                             }`}
                           >
                             <span>{est.nombre}</span>
+                            {est.codigo_estacion && (
+                              <span className="font-mono text-xs text-primary bg-primary/10 px-2 py-0.5 rounded">
+                                {est.codigo_estacion}
+                              </span>
+                            )}
                           </button>
                         ))}
                       {estaciones.filter(est => est.nombre.toLowerCase().includes(busquedaEstacion.toLowerCase())).length === 0 && (
