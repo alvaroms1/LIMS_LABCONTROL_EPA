@@ -282,10 +282,10 @@ export async function approveMicrobiologyAnalysisAction(analysisId: string, reas
     .single()
 
   const role = (profile?.rol || '').toLowerCase()
-  if (!['admin', 'director', 'coordinador'].includes(role)) {
+  if (!['admin', 'director'].includes(role)) {
     return {
       success: false,
-      error: 'Solo Admin, Director o Coordinador pueden aprobar y bloquear un análisis microbiológico.',
+      error: 'Solo los roles Admin y Director pueden aprobar y bloquear un análisis microbiológico.',
     }
   }
 
@@ -354,6 +354,167 @@ export async function approveMicrobiologyAnalysisAction(analysisId: string, reas
   }
 
   revalidatePath('/microbiologia')
+  revalidatePath('/revision')
+  revalidatePath('/reportes')
   revalidatePath('/auditoria')
   return { success: true, approvedAt: nowIso }
+}
+
+export async function getMicrobiologyForRevisionAction() {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) return []
+
+  const { data: profile } = await supabase
+    .from('usuarios')
+    .select('rol')
+    .eq('id', user.id)
+    .single()
+
+  const role = (profile?.rol || '').toLowerCase()
+  if (!['admin', 'director'].includes(role)) {
+    return []
+  }
+
+  const { data, error } = await supabase
+    .from('microbiology_analyses')
+    .select(
+      'id, analysis_code, method_id, status, sample_code, monitoring_id, station_unique_code, station_name, primary_result_ufc, secondary_result_ufc, validity_status, integrity_hash, metadata, calculation, created_at, updated_at'
+    )
+    .eq('status', 'review')
+    .is('deleted_at', null)
+    .order('updated_at', { ascending: false })
+
+  if (error || !data) {
+    console.error('Error fetching microbiology for revision:', error)
+    return []
+  }
+  return data
+}
+
+export async function rejectMicrobiologyAnalysisAction(
+  analysisId: string,
+  reason: string
+) {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user) {
+    return { success: false, error: 'No autenticado.' }
+  }
+
+  const { data: profile } = await supabase
+    .from('usuarios')
+    .select('nombre_completo, rol')
+    .eq('id', user.id)
+    .single()
+
+  const role = (profile?.rol || '').toLowerCase()
+  if (!['admin', 'director'].includes(role)) {
+    return {
+      success: false,
+      error: 'Solo los roles Admin y Director pueden devolver un análisis microbiológico.',
+    }
+  }
+
+  if (!reason?.trim()) {
+    return { success: false, error: 'Debe indicar el motivo de la devolución.' }
+  }
+
+  const { data: analysis, error: fetchErr } = await supabase
+    .from('microbiology_analyses')
+    .select('id, analysis_code, sample_code, monitoring_id, status')
+    .eq('id', analysisId)
+    .is('deleted_at', null)
+    .single()
+
+  if (fetchErr || !analysis) {
+    return { success: false, error: 'Análisis microbiológico no encontrado.' }
+  }
+
+  const nowIso = new Date().toISOString()
+  const { error: updErr } = await supabase
+    .from('microbiology_analyses')
+    .update({ status: 'draft' })
+    .eq('id', analysisId)
+
+  if (updErr) {
+    return { success: false, error: updErr.message }
+  }
+
+  const actorName = profile?.nombre_completo || user.email || 'Director Técnico'
+
+  await supabase.from('microbiology_audit_trail').insert({
+    client_event_id: `reopen-${analysisId}-${Date.now()}`,
+    analysis_id: analysisId,
+    analysis_code: analysis.analysis_code,
+    timestamp_iso: nowIso,
+    actor_id: user.id,
+    actor_name: actorName,
+    action: 'REOPENED',
+    details: `Análisis devuelto a borrador desde Revisión de Resultados. Motivo: ${reason.trim()}`,
+    previous_value: analysis.status,
+    new_value: 'draft',
+    reason: reason.trim(),
+  })
+
+  await registrarDecisionDirector({
+    id_monitoreo: analysis.monitoring_id || analysis.analysis_code,
+    usuario_id: user.id,
+    usuario_nombre: actorName,
+    usuario_rol: role,
+    accion: 'DEVOLUCION_ANALISIS_MICROBIOLOGIA',
+    detalles: {
+      modulo: 'MICROBIOLOGIA',
+      tipo_decision: 'RECHAZO',
+      entidad_codigo: `${analysis.analysis_code} (${analysis.sample_code || 'Sin ítem'})`,
+      entidad_id: analysis.id,
+      justificacion: reason.trim(),
+      es_simulacion: false,
+      normativa: 'ISO/IEC 17025:2017 Cláusula 7.8',
+    },
+  })
+
+  revalidatePath('/microbiologia')
+  revalidatePath('/revision')
+  revalidatePath('/auditoria')
+  return { success: true }
+}
+
+export async function getApprovedMicrobiologyForReportesAction() {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) return []
+
+  const { data: profile } = await supabase
+    .from('usuarios')
+    .select('rol')
+    .eq('id', user.id)
+    .single()
+
+  const role = (profile?.rol || '').toLowerCase()
+  if (!['admin', 'director'].includes(role)) {
+    return []
+  }
+
+  const { data, error } = await supabase
+    .from('microbiology_analyses')
+    .select(
+      'id, analysis_code, method_id, status, sample_code, monitoring_id, station_unique_code, station_name, primary_result_ufc, secondary_result_ufc, validity_status, integrity_hash, metadata, calculation, approved_at, created_at'
+    )
+    .eq('status', 'approved')
+    .is('deleted_at', null)
+    .order('approved_at', { ascending: false })
+
+  if (error || !data) {
+    console.error('Error fetching approved microbiology reports:', error)
+    return []
+  }
+  return data
 }

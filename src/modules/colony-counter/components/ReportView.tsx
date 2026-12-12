@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   FileJson,
   FileSpreadsheet,
+  Lock,
   Printer,
   ShieldCheck,
 } from "lucide-react";
@@ -707,38 +708,26 @@ export function ReportView({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div
               data-testid="report-submitted-banner"
-              className="flex flex-1 items-center gap-2.5 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-xs font-bold text-sky-900"
+              className="flex flex-1 items-center gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-bold text-amber-950"
             >
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-sky-600" />
-              <span>
-                Informe enviado a revisión y autorización del Director Técnico y guardado en Supabase ✓
-              </span>
+              <Lock className="h-5 w-5 shrink-0 text-amber-600" />
+              <div>
+                <p className="font-extrabold uppercase tracking-wide text-amber-900">
+                  Reporte en Revisión (Inhabilitado para edición)
+                </p>
+                <p className="mt-0.5 text-[11px] font-medium text-amber-800">
+                  El análisis quedó bloqueado para todos los roles y fue enviado al módulo de Revisión de Resultados para aprobación exclusiva de Admin y Director Técnico.
+                </p>
+              </div>
             </div>
-            {canApprove && onApprove && (
-              <button
-                data-testid="btn-report-approve-lock"
-                type="button"
-                disabled={approving}
-                onClick={async () => {
-                  if (
-                    !window.confirm(
-                      `¿Confirma la aprobación y bloqueo definitivo (ISO/IEC 17025) del análisis ${record.metadata.analysisCode}?`
-                    )
-                  ) {
-                    return;
-                  }
-                  setApproving(true);
-                  try {
-                    await onApprove();
-                  } finally {
-                    setApproving(false);
-                  }
-                }}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-50"
+            {canApprove && (
+              <a
+                href="/revision"
+                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700"
               >
                 <ShieldCheck className="h-4 w-4" />
-                {approving ? "Aprobando..." : "Aprobar y Bloquear (ISO 17025)"}
-              </button>
+                Ir a Revisión de Resultados
+              </a>
             )}
           </div>
         ) : (

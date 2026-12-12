@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import { getMuestrasParaReporte } from './actions'
+import { getApprovedMicrobiologyForReportesAction } from '../microbiologia/actions'
 import { useRoleContext } from '@/contexts/UserRoleContext'
 import { useBranding } from '@/contexts/BrandingContext'
 import Image from 'next/image'
@@ -47,6 +48,7 @@ export default function ReportesPage() {
   const { effectiveRole } = useRoleContext()
   const { branding } = useBranding()
   const [grupos, setGrupos] = useState<GrupoMuestras[]>([])
+  const [microAprobados, setMicroAprobados] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   
@@ -99,7 +101,13 @@ export default function ReportesPage() {
   async function cargarDatos() {
     setLoading(true)
     try {
-      const data = await getMuestrasParaReporte()
+      const [data, microData] = await Promise.all([
+        getMuestrasParaReporte(),
+        ['admin', 'director'].includes(effectiveRole)
+          ? getApprovedMicrobiologyForReportesAction()
+          : Promise.resolve([]),
+      ])
+      setMicroAprobados(microData || [])
       
       const gruposMap = new Map<string, GrupoMuestras>()
       
@@ -335,6 +343,51 @@ export default function ReportesPage() {
                 )}
               </tbody>
             </table>
+
+            {['admin', 'director'].includes(effectiveRole) && (
+              <div className="border-t border-outline-variant bg-emerald-50/40">
+                <div className="px-4 py-3 border-b border-outline-variant/50 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="material-symbols-outlined text-emerald-700 text-lg">microbiology</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-900">
+                      Microbiología Aprobada (SM 9222)
+                    </span>
+                  </div>
+                  <span className="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+                    {microAprobados.length}
+                  </span>
+                </div>
+                {microAprobados.length === 0 ? (
+                  <p className="px-4 py-4 text-xs text-on-surface-variant">
+                    Aún no hay análisis microbiológicos aprobados.
+                  </p>
+                ) : (
+                  <div className="divide-y divide-outline-variant/30">
+                    {microAprobados.map((item) => (
+                      <div key={item.id} className="px-4 py-3 flex items-center justify-between gap-2 text-xs">
+                        <div>
+                          <div className="font-mono font-bold text-emerald-900">
+                            {item.analysis_code} • {item.sample_code || '—'}
+                          </div>
+                          <div className="text-on-surface-variant">
+                            {item.station_name || 'Sin estación'} •{' '}
+                            <strong className="text-on-surface">
+                              {item.primary_result_ufc ?? 0} UFC/100 mL
+                            </strong>
+                          </div>
+                        </div>
+                        <a
+                          href="/microbiologia"
+                          className="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700"
+                        >
+                          Ver Reporte
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
 

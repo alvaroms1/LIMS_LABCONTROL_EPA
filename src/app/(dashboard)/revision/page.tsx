@@ -4,6 +4,11 @@ import React, { useState, useEffect } from 'react'
 import { useRoleContext } from '@/contexts/UserRoleContext'
 import { useRouter } from 'next/navigation'
 import { getMuestrasParaRevision, procesarAuditoriaMuestra, AuditoriaEnsayo } from './actions'
+import {
+  getMicrobiologyForRevisionAction,
+  approveMicrobiologyAnalysisAction,
+  rejectMicrobiologyAnalysisAction,
+} from '../microbiologia/actions'
 
 interface MetricaEnsayo {
   asignado: boolean
@@ -36,6 +41,8 @@ export default function RevisionPage() {
   const router = useRouter()
 
   const [muestras, setMuestras] = useState<MuestraRevision[]>([])
+  const [microPendientes, setMicroPendientes] = useState<any[]>([])
+  const [processingMicroId, setProcessingMicroId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -68,8 +75,14 @@ export default function RevisionPage() {
     setLoading(true)
     setError(null)
     try {
-      const data = await getMuestrasParaRevision()
+      const [data, microData] = await Promise.all([
+        getMuestrasParaRevision(),
+        ['admin', 'director'].includes(effectiveRole)
+          ? getMicrobiologyForRevisionAction()
+          : Promise.resolve([]),
+      ])
       setMuestras(data as MuestraRevision[])
+      setMicroPendientes(microData || [])
       // Initialize sets for rejections
       const initialRechazos: Record<string, Set<string>> = {}
       data.forEach((m: any) => {
@@ -377,6 +390,140 @@ export default function RevisionPage() {
       {/* ... omitting for brevity if not strictly needed, but let's keep them ... */}
       
       {/* MODAL ACCIÓN */}
+      {/* SECCIÓN MICROBIOLOGÍA: EXCLUSIVO ADMIN Y DIRECTOR */}
+      {['admin', 'director'].includes(effectiveRole) && (
+        <section className="mt-8 bg-surface-container-lowest rounded-3xl border border-outline-variant/60 shadow-sm overflow-hidden">
+          <div className="p-5 bg-emerald-50/70 border-b border-outline-variant/50 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="material-symbols-outlined text-emerald-700 text-2xl">microbiology</span>
+              <div>
+                <h2 className="text-title-md font-bold text-on-surface">
+                  Análisis Microbiológicos en Revisión (ColonyCount EPA)
+                </h2>
+                <p className="text-xs text-on-surface-variant">
+                  Aprobación y sellado ISO/IEC 17025 exclusivo para roles Admin y Director Técnico.
+                </p>
+              </div>
+            </div>
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+              {microPendientes.length} pendiente(s)
+            </span>
+          </div>
+
+          {microPendientes.length === 0 ? (
+            <div className="p-8 text-center text-sm text-on-surface-variant">
+              No hay reportes microbiológicos pendientes de aprobación en este momento.
+            </div>
+          ) : (
+            <div className="divide-y divide-outline-variant/40">
+              {microPendientes.map((item) => {
+                const isColiBlue = item.method_id === 'm-coliblue24'
+                const analyst = item.metadata?.analystName || 'Analista'
+                const busy = processingMicroId === item.id
+                return (
+                  <div
+                    key={item.id}
+                    className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-surface-container-low/40 transition-colors"
+                  >
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
+                          {item.analysis_code}
+                        </span>
+                        <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900">
+                          {isColiBlue ? 'm-ColiBlue24® (SM 9222 J)' : 'm-FC (SM 9222 D)'}
+                        </span>
+                        <span className="text-xs font-semibold text-on-surface-variant">
+                          Ítem: <strong className="text-on-surface">{item.sample_code || '—'}</strong>
+                        </span>
+                      </div>
+                      <p className="text-sm font-bold text-on-surface">
+                        {item.station_name || 'Sin estación'}{' '}
+                        {item.station_unique_code ? `(${item.station_unique_code})` : ''}
+                      </p>
+                      <p className="text-xs text-on-surface-variant">
+                        Analista: <strong>{analyst}</strong> • Resultado:{' '}
+                        <strong className="text-emerald-700">
+                          {item.primary_result_ufc ?? 0} UFC/100 mL
+                        </strong>
+                        {isColiBlue && item.secondary_result_ufc != null
+                          ? ` (E. coli: ${item.secondary_result_ufc} UFC/100 mL)`
+                          : ''}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={async () => {
+                          const reason = window.prompt(
+                            `Indique el motivo para devolver el análisis ${item.analysis_code} a borrador:`
+                          )
+                          if (!reason || !reason.trim()) return
+                          if (
+                            !window.confirm(
+                              `¿Confirma devolver ${item.analysis_code} al analista para corrección?`
+                            )
+                          ) {
+                            return
+                          }
+                          setProcessingMicroId(item.id)
+                          try {
+                            const res = await rejectMicrobiologyAnalysisAction(item.id, reason)
+                            if (!res.success) {
+                              alert(res.error || 'No se pudo devolver el análisis.')
+                            } else {
+                              setSuccessMsg(`Análisis ${item.analysis_code} devuelto a borrador.`)
+                              await cargarDatos()
+                            }
+                          } finally {
+                            setProcessingMicroId(null)
+                          }
+                        }}
+                        className="px-4 py-2 rounded-full text-xs font-bold border border-red-200 text-red-700 bg-red-50 hover:bg-red-100 disabled:opacity-50"
+                      >
+                        Devolver a Borrador
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={async () => {
+                          if (
+                            !window.confirm(
+                              `¿Confirma la aprobación y bloqueo definitivo (ISO/IEC 17025) del análisis ${item.analysis_code}?`
+                            )
+                          ) {
+                            return
+                          }
+                          setProcessingMicroId(item.id)
+                          try {
+                            const res = await approveMicrobiologyAnalysisAction(item.id)
+                            if (!res.success) {
+                              alert(res.error || 'No se pudo aprobar el análisis.')
+                            } else {
+                              setSuccessMsg(
+                                `Análisis ${item.analysis_code} aprobado y enviado al módulo de Reportes.`
+                              )
+                              await cargarDatos()
+                            }
+                          } finally {
+                            setProcessingMicroId(null)
+                          }
+                        }}
+                        className="px-4 py-2 rounded-full text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm disabled:opacity-50"
+                      >
+                        {busy ? 'Procesando...' : 'Aprobar y Bloquear (ISO 17025)'}
+                      </button>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </section>
+      )}
+
       {actionModal.isOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-surface-container-lowest rounded-3xl max-w-md w-full border border-outline-variant overflow-hidden shadow-2xl">

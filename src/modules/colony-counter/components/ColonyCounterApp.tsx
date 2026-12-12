@@ -11,7 +11,6 @@ import {
   Lock,
   Microscope,
   Plus,
-  Save,
   SlidersHorizontal,
   Sparkles,
   Upload,
@@ -963,21 +962,7 @@ export function ColonyCounterApp({
     mutateRecord((prev) => ({ ...prev, markers: nextMarkers }));
   };
 
-  const handleSaveCurrent = async () => {
-    if (!record.analysisCreated && !record.originalImageDataUrl) return;
-    if (
-      !window.confirm(
-        "¿Desea confirmar el guardado de este análisis microbiológico en Supabase?"
-      )
-    ) {
-      return;
-    }
-    await persistRecord(record, "Análisis guardado en Supabase");
-  };
-
-  const canApprove = ["admin", "director", "coordinador"].includes(
-    catalogs.user.role
-  );
+  const canApprove = ["admin", "director"].includes(catalogs.user.role);
 
   const handleSubmitReview = async () => {
     const nowIso = new Date().toISOString();
@@ -1217,7 +1202,7 @@ export function ColonyCounterApp({
     setHistory(items);
   };
 
-  const locked = record.status === "approved";
+  const locked = record.status !== "draft";
   const hasImage = Boolean(record.originalImageDataUrl);
   const currentValidation = validatePrePhotoAnalysis(
     record.analysisCreated,
@@ -1505,17 +1490,6 @@ export function ColonyCounterApp({
               <BookOpen className="h-4 w-4 text-emerald-600" />
               <span className="hidden sm:inline">Protocolos</span>
             </button>
-
-            {(hasImage || record.analysisCreated) && (
-              <button
-                type="button"
-                onClick={handleSaveCurrent}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100"
-              >
-                <Save className="h-4 w-4" />
-                <span className="hidden sm:inline">Guardar</span>
-              </button>
-            )}
 
             <button
               type="button"
